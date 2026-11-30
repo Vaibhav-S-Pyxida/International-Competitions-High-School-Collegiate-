@@ -1,0 +1,745 @@
+\documentclass[9.5pt, a4paper]{extarticle}
+
+\usepackage[a4paper, top=2.1cm, bottom=1.9cm, left=1.8cm, right=1.8cm, headheight=20pt]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, linkcolor=IMLCNavy, urlcolor=IMLCGold, pdftitle={International Machine Learning Competition 2026 Qualification Round Solutions}, pdfauthor={Vaibhav S.}]{hyperref}
+
+% Color Palette
+\definecolor{IMLCNavy}{HTML}{13294B}
+\definecolor{IMLCGold}{HTML}{B5892E}
+\definecolor{IMLCTint}{HTML}{F4F7FA}
+\definecolor{IMLCMuted}{HTML}{5A687D}
+\definecolor{IMLCBorder}{HTML}{CBD5E1}
+\definecolor{IMLCBlue}{HTML}{1D4ED8}
+
+% Custom Column Types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Running Header & Footer Setup
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{IMLCBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{IMLCBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancyhead[L]{\small\color{IMLCMuted}\MakeUppercase{IMLC 2026 --- Qualification Round}}
+\fancyhead[R]{\small\color{IMLCNavy}\textbf{Vaibhav S.}}
+
+\fancyfoot[L]{\small\color{IMLCMuted}\href{https://imlco.org}{imlco.org}}
+\fancyfoot[C]{\small\color{IMLCMuted}by Vaibhav S.}
+\fancyfoot[R]{\small\color{IMLCGold}\textbf{\thepage}}
+
+% Structural Helpers (Breakable Boxes & Clean Rhythm)
+\newcommand{\problemheader}[3]{%
+  \par\vspace{8pt}
+  {\noindent\footnotesize\bfseries\color{IMLCGold}\MakeUppercase{#1 \textbullet\ #2}}\par
+  \vspace{1pt}
+  {\noindent\fontsize{14.5}{17.5}\selectfont\bfseries\color{IMLCNavy}#3}\par
+  \vspace{5pt}
+}
+
+\newtcolorbox{questionbox}{
+  enhanced,
+  breakable,
+  blanker,
+  borderline west={2.2pt}{0pt}{IMLCNavy},
+  left=9pt,
+  right=0pt,
+  top=2pt,
+  bottom=2pt,
+  before skip=4pt,
+  after skip=8pt,
+  fontupper=\fontsize{9}{12.5}\selectfont\color{black}
+}
+
+\newcommand{\subhead}[1]{%
+  \par\vspace{9pt}
+  {\noindent\fontsize{10.5}{13.5}\selectfont\bfseries\color{IMLCNavy}#1}\par
+  \vspace{3pt}
+}
+
+\newcommand{\stepitem}[2]{%
+  \par\vspace{3.5pt}
+  \noindent\textbf{\color{IMLCNavy}#1.} #2\par
+}
+
+\newtcolorbox{answerbox}[1][Answer]{
+  enhanced,
+  breakable,
+  colback=IMLCTint,
+  colframe=IMLCNavy,
+  boxrule=1.2pt,
+  arc=0pt,
+  left=8pt,
+  right=8pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=8pt,
+  after skip=10pt,
+  fontupper=\fontsize{9}{12.5}\selectfont,
+  title={\bfseries\color{IMLCNavy}\normalsize #1},
+  attach title to upper={\par\vspace{3pt}}
+}
+
+\newcommand{\probsep}{%
+  \par\vspace{6pt}
+  {\noindent\color{IMLCBorder}\hrule height 0.5pt}
+  \par\vspace{6pt}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER PAGE (ROMAN NUMERAL, UNNUMBERED)
+% ==============================================================================
+\pagenumbering{roman}
+\thispagestyle{empty}
+
+% Background Machine Learning Equations, Optimization & Graph Visuals
+\begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}[opacity=0.14, color=IMLCNavy]
+    % Upper-left & Upper-right tilted equations
+    \node[rotate=12, font=\Large\bfseries] at ($(current page.north west)+(4.2cm,-2.7cm)$) {$\theta \leftarrow \theta - \eta \nabla_\theta \mathcal{L}(\theta)$};
+    \node[rotate=-11, font=\Large\bfseries] at ($(current page.north east)+(-4.3cm,-2.8cm)$) {$J(\mathbf{a}) = \sum (y_i - \hat{y}_i)^2 + \lambda \|\mathbf{a}\|_2^2$};
+    \node[rotate=8, font=\large\bfseries] at ($(current page.north west)+(6.9cm,-4.2cm)$) {$\hat{y} = \sigma(\mathbf{w}^\top \mathbf{x} + b)$};
+
+    % Mid-upper flanking formulas
+    \node[rotate=-10, font=\large\bfseries] at ($(current page.north west)+(3.4cm,-7.2cm)$) {$D_{\mathrm{KL}}(P \,\|\, Q) = \sum P(x)\log\frac{P(x)}{Q(x)}$};
+    \node[rotate=11, font=\large\bfseries] at ($(current page.north east)+(-3.5cm,-7.4cm)$) {$H(Y \mid X) = -\sum p(x,y)\log p(y \mid x)$};
+
+    % Mid-page flanking formulas
+    \node[rotate=9, font=\large\bfseries] at ($(current page.north west)+(3.6cm,-12.5cm)$) {$\mathcal{L}(t) = -rt + \beta t^2$};
+    \node[rotate=-8, font=\large\bfseries] at ($(current page.north east)+(-3.6cm,-12.8cm)$) {$\mathrm{Softmax}(z_i) = \dfrac{e^{z_i}}{\sum_j e^{z_j}}$};
+
+    % Lower flanking formulas
+    \node[rotate=-9, font=\large\bfseries] at ($(current page.south west)+(3.8cm,9.2cm)$) {$\mathbb{E}_{(x,y)\sim\mathcal{D}}[\ell(f_\theta(x), y)]$};
+    \node[rotate=10, font=\large\bfseries] at ($(current page.south east)+(-3.9cm,9.0cm)$) {$\hat{\mathbf{w}}_{\mathrm{ridge}} = (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{y}$};
+
+    % Bottom corner formulas
+    \node[rotate=11, font=\Large\bfseries] at ($(current page.south west)+(4.2cm,2.7cm)$) {$P(y \mid \mathbf{x}) \propto P(\mathbf{x} \mid y)P(y)$};
+    \node[rotate=-10, font=\Large\bfseries] at ($(current page.south east)+(-4.3cm,2.6cm)$) {$\nabla_{\theta} J(\theta^*) = \mathbf{0}$};
+
+    % Subtle ML Visuals (Neural Network Graph & Decision Split)
+    \begin{scope}[shift={($(current page.north east)+(-6.4cm,-4.4cm)$)}, rotate=-12, scale=0.62]
+      \foreach \y in {-0.8, 0, 0.8} {
+        \draw[line width=1.2pt] (-1.0,\y) circle (0.18cm);
+        \foreach \yy in {-0.4, 0.4} {
+          \draw[line width=0.9pt] (-0.82,\y) -- (-0.18,\yy);
+        }
+      }
+      \foreach \yy in {-0.4, 0.4} {
+        \draw[line width=1.2pt] (0,\yy) circle (0.18cm);
+        \draw[line width=0.9pt] (0.18,\yy) -- (0.82,0);
+      }
+      \draw[line width=1.2pt] (1.0,0) circle (0.18cm);
+    \end{scope}
+
+    \begin{scope}[shift={($(current page.south west)+(6.2cm,4.5cm)$)}, rotate=10, scale=0.62]
+      \draw[line width=1.2pt] (-0.3,0.7) rectangle (0.3,1.1);
+      \draw[line width=1.2pt] (-1.0,-0.3) rectangle (-0.4,0.1);
+      \draw[line width=1.2pt] (0.4,-0.3) rectangle (1.0,0.1);
+      \draw[line width=1.1pt] (0,0.7) -- (-0.7,0.1);
+      \draw[line width=1.1pt] (0,0.7) -- (0.7,0.1);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+
+\vspace*{1.6cm}
+
+% Top Header Motif: Official IMLC Classification Boundary Emblem & Wordmark
+\begin{center}
+  \begin{tikzpicture}[scale=0.88]
+    % Outer square frame
+    \draw[IMLCNavy, line width=2.2pt, line join=miter] (-0.95,-0.95) rectangle (0.95,0.95);
+
+    % Diagonal dashed decision boundary from bottom-left to top-right
+    \draw[IMLCNavy, line width=1.8pt, dash pattern=on 3.2pt off 3.2pt, line cap=round] (-0.72,-0.72) -- (0.72,0.72);
+
+    % Three blue circles (upper-left class)
+    \fill[IMLCBlue] (-0.42, 0.48) circle (0.145cm);
+    \fill[IMLCBlue] (-0.06, 0.24) circle (0.145cm);
+    \fill[IMLCBlue] (-0.50,-0.08) circle (0.145cm);
+
+    % Three orange circles (lower-right class)
+    \definecolor{IMLCOrange}{HTML}{F97316}
+    \fill[IMLCOrange] ( 0.22,-0.26) circle (0.145cm);
+    \fill[IMLCOrange] ( 0.62, 0.04) circle (0.145cm);
+    \fill[IMLCOrange] ( 0.56,-0.52) circle (0.145cm);
+  \end{tikzpicture}\par
+  \vspace{0.35cm}
+  {\fontsize{11.5}{14}\selectfont\bfseries\color{IMLCNavy}\MakeUppercase{International Machine Learning Competition}}
+\end{center}
+
+\vspace{2.1cm}
+
+% Main Title Block (Center-Aligned)
+\begin{center}
+  {\fontsize{27}{33}\selectfont\bfseries\color{IMLCNavy}Qualification Round}\par
+  \vspace{0.25cm}
+  {\fontsize{27}{33}\selectfont\bfseries\color{IMLCNavy}Edition 2026}\par
+  \vspace{0.55cm}
+  {\fontsize{13.5}{17}\selectfont\color{IMLCMuted}Complete Written Solutions}\par
+  \vspace{0.65cm}
+  \begin{tikzpicture}
+    \draw[IMLCGold, line width=1.6pt] (0,0) -- (2.2,0);
+  \end{tikzpicture}
+\end{center}
+
+\vspace{2.3cm}
+
+% Clean Bordered Metadata Table (Omitting Institution as Requested)
+\begin{center}
+  \begin{minipage}{0.68\textwidth}
+    \color{IMLCNavy}\hrule height 1.0pt
+    \vspace{10pt}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{@{}L{3.4cm} L{\dimexpr\textwidth-3.4cm\relax}@{}}
+      {\footnotesize\bfseries\color{IMLCMuted}\MakeUppercase{Participant}} & {\normalsize\bfseries\color{IMLCNavy}Vaibhav S.} \\
+      {\footnotesize\bfseries\color{IMLCMuted}\MakeUppercase{Competition}} & {\normalsize\bfseries\color{IMLCNavy}IMLC --- Edition 2026} \\
+      {\footnotesize\bfseries\color{IMLCMuted}\MakeUppercase{Scope}} & {\normalsize\bfseries\color{IMLCNavy}Problems A -- E (25 Points Total)} \\
+    \end{tabular}
+    \vspace{10pt}
+    \color{IMLCNavy}\hrule height 1.0pt
+  \end{minipage}
+\end{center}
+
+\vfill
+
+% Bottom Reference Link
+\begin{center}
+  {\small\color{IMLCMuted}\href{https://imlco.org}{imlco.org}}
+\end{center}
+
+\vspace*{0.6cm}
+\clearpage
+
+% ==============================================================================
+% PAGE 2: INDEX & REFERENCE FRAMEWORK (PAGE 1 IN ARABIC NUMBERING)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+{\noindent\footnotesize\bfseries\color{IMLCGold}\MakeUppercase{Navigation \& Mathematical Reference}}\par
+\vspace{1pt}
+{\noindent\fontsize{14.5}{17.5}\selectfont\bfseries\color{IMLCNavy}Contents \& Machine Learning Framework}\par
+\vspace{6pt}
+
+\noindent\textbf{\color{IMLCNavy}\normalsize 1. Index of Problems}\par
+\vspace{3pt}
+
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}L{2.0cm} X C{1.9cm} R{1.3cm}@{}}
+  \toprule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}Problem} & \textbf{\color{IMLCNavy}Title \& Core Machine Learning Topic} & \textbf{\color{IMLCNavy}Points} & \textbf{\color{IMLCNavy}Page} \\
+  \midrule
+  \hyperref[prob:A]{\textbf{Problem A}} & Machine Learning Lifecycle (Data, Training, Evaluation, Deployment \& Inference) & 5 Points & \pageref{prob:A} \\
+  \hyperref[prob:B]{\textbf{Problem B}} & The Greenhouse Tree (Decision Tree Inference \& Rule Induction) & 5 Points & \pageref{prob:B} \\
+  \hyperref[prob:C]{\textbf{Problem C}} & To Fit or Not to Fit (Polynomial Regression, Overfitting \& $L_2$ Regularization) & 5 Points & \pageref{prob:C} \\
+  \hyperref[prob:D]{\textbf{Problem D}} & The Price of Drift (RLHF Reward Optimization, Drift Penalty \& Safety Bounds) & 5 Points & \pageref{prob:D} \\
+  \hyperref[prob:E]{\textbf{Problem E}} & Farming Advice (Real-World LLM Deployment: Opportunities \& Socio-Technical Risks) & 5 Points & \pageref{prob:E} \\
+  \midrule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}Total} & \textbf{\color{IMLCNavy}5 Problems across ML Systems, Trees, Regularization, Alignment \& Ethics} & \textbf{\color{IMLCNavy}25 Points} & --- \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+
+\noindent\textbf{\color{IMLCNavy}\normalsize 2. Fundamental Objectives, Identities \& Reference Definitions}\par
+\vspace{3pt}
+
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}L{4.5cm} L{3.0cm} X@{}}
+  \toprule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}Concept / Objective} & \textbf{\color{IMLCNavy}Mathematical Form} & \textbf{\color{IMLCNavy}Analytical Role in Solutions} \\
+  \midrule
+  Residual Sum of Squares (RSS) & $\mathrm{RSS} = \sum_{k=1}^{n} (y_k - \hat{y}_k)^2$ & Measures empirical training error between targets $y_k$ and predictions $\hat{y}_k$ \\
+  $L_2$ Regularized Objective (Ridge) & $J = \sum (y - \hat{y})^2 + \lambda \sum_{i} a_i^2$ & Balances training fit against model complexity via penalty weight $\lambda > 0$ \\
+  Regularized RLHF Loss & $L(t) = -rt + \beta t^2$ & Trades off linear reward gain $rt$ against quadratic policy drift penalty $\beta t^2$ \\
+  First-Order Optimality Condition & $\dfrac{dL}{dt}(t^*) = 0,\ \dfrac{d^2L}{dt^2}(t^*) > 0$ & Identifies unique global minimizer $t^* = \dfrac{r}{2\beta}$ for convex quadratic objectives \\
+  Worst-Case Safety Guarantee & $\sup_{0 < r \le r_{\max}} t^*(r) < T$ & Ensures policy shift remains strictly within safety bound $T$ across noisy rewards \\
+  \bottomrule
+\end{tabularx}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM A
+% ==============================================================================
+\label{prob:A}
+\problemheader{Problem A}{5 Points}{Machine Learning Lifecycle}
+
+\begin{questionbox}
+A sound-recognition system is developed through the six steps shown below.
+
+\vspace{6pt}
+% Vector TikZ Recreation of the 6-Step ML Lifecycle Diagram
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.82, transform shape,
+  stepbox/.style={draw=IMLCBorder, fill=white, rounded corners=3pt, line width=0.8pt, text width=4.35cm, minimum height=1.55cm, align=left, inner sep=7pt, font=\footnotesize},
+  badge/.style={circle, fill=IMLCBlue, text=white, font=\scriptsize\bfseries, minimum size=15pt, inner sep=0pt},
+  flow/.style={draw=IMLCBorder, line width=1.1pt, -{Stealth[length=5pt, width=4.5pt]}}
+]
+  % Row 1: Steps 1, 2, 3
+  \node[stepbox] (S1) at (0, 2.55) {Collect 10,000 recordings labelled \emph{speech}, \emph{music}, or \emph{alarm}.};
+  \node[badge] at (S1.north west) {1};
+
+  \node[stepbox] (S2) at (5.6, 2.55) {Adjust the model's parameters using these recordings.};
+  \node[badge] at (S2.north west) {2};
+
+  \node[stepbox] (S3) at (11.2, 2.55) {Test the model on recordings it has not seen before.};
+  \node[badge] at (S3.north west) {3};
+
+  % Row 2: Steps 4, 5, 6
+  \node[stepbox] (S4) at (0, 0) {Install the model in a school.};
+  \node[badge] at (S4.north west) {4};
+
+  \node[stepbox] (S5) at (5.6, 0) {The installed model receives a new sound and predicts \emph{alarm}.};
+  \node[badge] at (S5.north west) {5};
+
+  \node[stepbox] (S6) at (11.2, 0) {At the end of the month, newly recorded sounds are labelled and used to adjust the model again.};
+  \node[badge] at (S6.north west) {6};
+
+  % Connecting Arrows
+  \draw[flow] (S1.east) -- (S2.west);
+  \draw[flow] (S2.east) -- (S3.west);
+  \draw[flow, rounded corners=4pt] (S3.south) -- ++(0,-0.32) -| (S4.north);
+  \draw[flow] (S4.east) -- (S5.west);
+  \draw[flow] (S5.east) -- (S6.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{6pt}
+(a) Label each step as \emph{data collection}, \emph{training}, \emph{evaluation}, \emph{deployment}, or \emph{inference}. A step may have more than one label.
+
+\vspace{12pt}
+(b) During which steps is the system actually learning? Explain what learning means here.
+\end{questionbox}
+
+\subhead{Part (a) --- Lifecycle Stage Classification for Steps 1 through 6}
+
+\stepitem{Given}{Six sequential operational stages in the lifecycle of an audio classification system, and five candidate lifecycle labels: \emph{data collection}, \emph{training}, \emph{evaluation}, \emph{deployment}, and \emph{inference}.}
+
+\stepitem{Solution}{Classifying each step according to its functional role in the machine learning engineering pipeline:}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}C{1.1cm} L{4.6cm} L{3.6cm} X@{}}
+  \toprule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}Step} & \textbf{\color{IMLCNavy}Activity Summary} & \textbf{\color{IMLCNavy}Lifecycle Label(s)} & \textbf{\color{IMLCNavy}Justification} \\
+  \midrule
+  \textbf{1} & Collect 10,000 labelled audio recordings & \textbf{Data collection} & Acquiring raw input examples (audio clips) and assigning ground-truth class annotations (\emph{speech}, \emph{music}, \emph{alarm}) to build a dataset. \\
+  \textbf{2} & Adjust model parameters using recordings & \textbf{Training} & Optimizing internal model weights/parameters on the labelled training set so predicted labels match ground-truth targets. \\
+  \textbf{3} & Test model on unseen recordings & \textbf{Evaluation} & Assessing out-of-sample generalization performance on a held-out test set without updating parameters. \\
+  \textbf{4} & Install the model in a school & \textbf{Deployment} & Integrating the validated model into a live production environment where it operates on real-world inputs. \\
+  \textbf{5} & Receive new sound and predict \emph{alarm} & \textbf{Inference} & Running a forward pass of the frozen deployed model on a new, unlabelled live input to generate a prediction. \\
+  \textbf{6} & Label new recordings and re-adjust model & \textbf{Data collection} and \textbf{Training} & Encompasses two consecutive phases: curating and annotating newly gathered production audio (\emph{data collection}), followed by updating/fine-tuning the model's parameters on that new data (\emph{training}). \\
+  \bottomrule
+\end{tabularx}
+\vspace{4pt}
+
+\subhead{Part (b) --- Steps Where Learning Occurs and Operational Meaning of Learning}
+
+\stepitem{Given}{The six lifecycle stages analyzed in Part (a).}
+
+\stepitem{Solution}{%
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Steps during which the system is learning:} The system is actually learning only during \textbf{Step 2} (initial model fitting) and \textbf{Step 6} (specifically the second half of Step 6, when the newly labelled sounds are used to re-adjust the model). During Steps 1, 3, 4, and 5, the model's internal parameters remain completely fixed (frozen).
+  \item \textbf{What ``learning'' means in this context:} In supervised machine learning, \emph{learning} means \textbf{algorithmically updating the model's internal parameters (weights)} in response to labelled training examples so as to minimize prediction errors (loss) between the model's outputs and the true labels (\emph{speech}, \emph{music}, or \emph{alarm}). By adjusting these parameters to capture acoustic patterns (such as frequency spectra and temporal rhythms) that distinguish each sound class, the model improves its ability to classify future unseen sounds accurately.
+\end{itemize}}
+
+\begin{answerbox}
+\textbf{(a)} \textbf{Step 1:} Data collection; \textbf{Step 2:} Training; \textbf{Step 3:} Evaluation; \textbf{Step 4:} Deployment; \textbf{Step 5:} Inference; \textbf{Step 6:} Data collection and Training.\\[4pt]
+\textbf{(b)} The system is learning only during \textbf{Step 2} and \textbf{Step 6} (when the model is re-adjusted). Here, \emph{learning} means updating the model's internal parameters using labelled audio examples so that it reduces classification errors and maps acoustic features to the correct class (\emph{speech}, \emph{music}, or \emph{alarm}).
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM B
+% ==============================================================================
+\label{prob:B}
+\problemheader{Problem B}{5 Points}{The Greenhouse Tree}
+
+\begin{questionbox}
+A greenhouse controls its roof with this decision tree:
+
+\vspace{6pt}
+% Vector TikZ Recreation of the Original Greenhouse Decision Tree
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  qnode/.style={draw=IMLCBlue, fill=white, rounded corners=3pt, line width=1.0pt, minimum height=0.72cm, inner xsep=9pt, font=\footnotesize\bfseries\color{IMLCNavy}},
+  openleaf/.style={draw=IMLCBorder, fill=white, rounded corners=3pt, line width=0.8pt, minimum height=0.68cm, inner xsep=9pt, font=\footnotesize\color{black}},
+  closedleaf/.style={draw=IMLCBorder, fill=IMLCTint, rounded corners=3pt, line width=0.8pt, minimum height=0.68cm, inner xsep=9pt, font=\footnotesize\color{black}},
+  branch/.style={draw=IMLCBorder, line width=1.0pt, -{Stealth[length=5pt, width=4.5pt]}},
+  elbl/.style={fill=white, inner sep=2pt, font=\scriptsize\bfseries\color{IMLCMuted}}
+]
+  \node[qnode] (T) at (0, 0) {Is temperature above $28^\circ\mathrm{C}$?};
+  \node[openleaf] (O1) at (5.4, 0.95) {\textbf{\color{IMLCBlue}OPEN} the roof};
+  \node[qnode] (H) at (5.4, -0.95) {Is humidity above $70\%$?};
+  \node[openleaf] (O2) at (10.6, -0.15) {\textbf{\color{IMLCBlue}OPEN} the roof};
+  \node[closedleaf] (C1) at (10.6, -1.75) {\textbf{KEEP CLOSED}};
+
+  \draw[branch] (T.east) -- node[elbl, pos=0.48] {Yes} (O1.west);
+  \draw[branch] (T.east) -- node[elbl, pos=0.48] {No} (H.west);
+  \draw[branch] (H.east) -- node[elbl, pos=0.48] {Yes} (O2.west);
+  \draw[branch] (H.east) -- node[elbl, pos=0.48] {No} (C1.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+(a) What action does the tree predict when the temperature is $26^\circ\mathrm{C}$ and the humidity is $68\%$?
+
+\vspace{10pt}
+(b) A new $\mathrm{CO_2}$ sensor is installed, and the manager begins logging the conditions together with what the roof should have done:
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\dimexpr\textwidth-14pt\relax}{@{}C{3.0cm} C{3.0cm} C{3.2cm} L{4.2cm}@{}}
+  \toprule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}Temperature} & \textbf{\color{IMLCNavy}Humidity} & \textbf{\color{IMLCNavy}$\mathrm{CO_2}$} & \textbf{\color{IMLCNavy}Roof} \\
+  \midrule
+  $31^\circ\mathrm{C}$ & $60\%$ & $700\ \mathrm{ppm}$ & OPEN \\
+  $26^\circ\mathrm{C}$ & $75\%$ & $650\ \mathrm{ppm}$ & OPEN \\
+  $25^\circ\mathrm{C}$ & $60\%$ & $800\ \mathrm{ppm}$ & KEEP CLOSED \\
+  $27^\circ\mathrm{C}$ & $68\%$ & $1,100\ \mathrm{ppm}$ & KEEP CLOSED \\
+  $24^\circ\mathrm{C}$ & $55\%$ & $1,400\ \mathrm{ppm}$ & OPEN \\
+  $22^\circ\mathrm{C}$ & $50\%$ & $1,550\ \mathrm{ppm}$ & OPEN \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+Adjust the decision tree so that it correctly models every observation in the log.
+\end{questionbox}
+
+\subhead{Part (a) --- Prediction for Temperature $= 26^\circ\mathrm{C}$ and Humidity $= 68\%$}
+
+\stepitem{Given}{Input state: $\text{Temperature} = 26^\circ\mathrm{C}$, $\text{Humidity} = 68\%$.}
+
+\stepitem{Solution}{Tracing the input through the decision nodes from root to leaf:
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt, topsep=2pt]
+  \item \textbf{Root Node (`Is temperature above $28^\circ\mathrm{C}$?'):} Since $26^\circ\mathrm{C} \ngtr 28^\circ\mathrm{C}$, follow the \textbf{No} branch to the humidity node.
+  \item \textbf{Second Node (`Is humidity above $70\%$?'):} Since $68\% \ngtr 70\%$, follow the \textbf{No} branch to the terminal leaf.
+  \item \textbf{Leaf Prediction:} \textbf{KEEP CLOSED}.
+\end{enumerate}}
+
+\subhead{Part (b) --- Adjusted Decision Tree Incorporating the $\mathrm{CO_2}$ Sensor Log}
+
+\stepitem{Given}{Six logged observations with features $(\text{Temperature},\ \text{Humidity},\ \mathrm{CO_2})$ and ground-truth target actions.}
+
+\stepitem{Solution}{We evaluate how the existing two-node tree classifies each row of the log and identify where $\mathrm{CO_2}$ resolves misclassified observations:
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt, topsep=2pt]
+  \item \textbf{Row 1 ($31^\circ\mathrm{C},\ 60\%,\ 700\ \mathrm{ppm}$):} $\text{Temp} > 28^\circ\mathrm{C}$ (\textbf{Yes}) $\rightarrow$ \textbf{OPEN} (matches log).
+  \item \textbf{Row 2 ($26^\circ\mathrm{C},\ 75\%,\ 650\ \mathrm{ppm}$):} $\text{Temp} \le 28^\circ\mathrm{C}$ (\textbf{No}), $\text{Humidity} > 70\%$ (\textbf{Yes}) $\rightarrow$ \textbf{OPEN} (matches log).
+  \item \textbf{Rows 3--6 ($\text{Temp} \le 28^\circ\mathrm{C}$ and $\text{Humidity} \le 70\%$):} All four remaining observations reach the lower-right leaf, where the original tree predicted \textbf{KEEP CLOSED}:
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item Row 3 ($800\ \mathrm{ppm}$) and Row 4 ($1,100\ \mathrm{ppm}$) have target \textbf{KEEP CLOSED}.
+    \item Row 5 ($1,400\ \mathrm{ppm}$) and Row 6 ($1,550\ \mathrm{ppm}$) have target \textbf{OPEN}.
+  \end{itemize}
+\end{itemize}
+Thus, replacing the old \textbf{KEEP CLOSED} leaf with a decision split on $\mathrm{CO_2}$ concentration using any threshold $\tau \in [1100,\ 1400)\ \mathrm{ppm}$---for instance, \textbf{`Is $\mathrm{CO_2}$ above $1,200\ \mathrm{ppm}$?'} (or $> 1,100\ \mathrm{ppm}$)---cleanly separates Rows 3--4 ($\le 1,100\ \mathrm{ppm} \rightarrow$ \textbf{KEEP CLOSED}) from Rows 5--6 ($\ge 1,400\ \mathrm{ppm} \rightarrow$ \textbf{OPEN}), achieving $100\%$ ($6/6$) accuracy across the entire log:}
+
+\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.80, transform shape,
+  qnode/.style={draw=IMLCBlue, fill=white, rounded corners=3pt, line width=1.0pt, minimum height=0.68cm, inner xsep=8pt, font=\footnotesize\bfseries\color{IMLCNavy}},
+  newnode/.style={draw=IMLCGold, fill=IMLCTint, rounded corners=3pt, line width=1.2pt, minimum height=0.68cm, inner xsep=8pt, font=\footnotesize\bfseries\color{IMLCNavy}},
+  openleaf/.style={draw=IMLCBorder, fill=white, rounded corners=3pt, line width=0.8pt, minimum height=0.64cm, inner xsep=8pt, font=\footnotesize\color{black}},
+  closedleaf/.style={draw=IMLCBorder, fill=IMLCTint, rounded corners=3pt, line width=0.8pt, minimum height=0.64cm, inner xsep=8pt, font=\footnotesize\color{black}},
+  branch/.style={draw=IMLCBorder, line width=1.0pt, -{Stealth[length=5pt, width=4.5pt]}},
+  elbl/.style={fill=white, inner sep=2pt, font=\scriptsize\bfseries\color{IMLCMuted}}
+]
+  \node[qnode] (T) at (0, 0) {Is temperature above $28^\circ\mathrm{C}$?};
+  \node[openleaf] (O1) at (4.8, 1.05) {\textbf{\color{IMLCBlue}OPEN} the roof};
+  \node[qnode] (H) at (4.8, -0.85) {Is humidity above $70\%$?};
+  \node[openleaf] (O2) at (9.6, -0.05) {\textbf{\color{IMLCBlue}OPEN} the roof};
+  \node[newnode] (C) at (9.6, -1.65) {Is $\mathrm{CO_2}$ above $1,200\ \mathrm{ppm}$?};
+  \node[openleaf] (O3) at (14.5, -0.95) {\textbf{\color{IMLCBlue}OPEN} the roof};
+  \node[closedleaf] (K1) at (14.5, -2.35) {\textbf{KEEP CLOSED}};
+
+  \draw[branch] (T.east) -- node[elbl, pos=0.48] {Yes} (O1.west);
+  \draw[branch] (T.east) -- node[elbl, pos=0.48] {No} (H.west);
+  \draw[branch] (H.east) -- node[elbl, pos=0.48] {Yes} (O2.west);
+  \draw[branch] (H.east) -- node[elbl, pos=0.48] {No} (C.west);
+  \draw[branch] (C.east) -- node[elbl, pos=0.48] {Yes} (O3.west);
+  \draw[branch] (C.east) -- node[elbl, pos=0.48] {No} (K1.west);
+\end{tikzpicture}
+\end{center}
+\vspace{2pt}
+
+\begin{answerbox}
+\textbf{(a)} When temperature is $26^\circ\mathrm{C}$ and humidity is $68\%$, the tree predicts: \textbf{KEEP CLOSED}.\\[4pt]
+\textbf{(b)} Replace the original \textbf{KEEP CLOSED} leaf (reached when $\text{Temperature} \le 28^\circ\mathrm{C}$ and $\text{Humidity} \le 70\%$) with a new decision node: \textbf{``Is $\mathrm{CO_2}$ above $1,200\ \mathrm{ppm}$?''} (any threshold in $[1100,\ 1400)\ \mathrm{ppm}$ is valid) $\rightarrow$ \textbf{Yes:} \textbf{OPEN the roof}; \textbf{No:} \textbf{KEEP CLOSED}. This classifies all 6 logged cases with $100\%$ accuracy.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM C
+% ==============================================================================
+\label{prob:C}
+\problemheader{Problem C}{5 Points}{To Fit or Not to Fit}
+
+\begin{questionbox}
+A model predicts $y$ from $x$. The training data are:
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l|cccc@{}}
+  \toprule
+  $x$ & $0$ & $1$ & $2$ & $3$ \\
+  \midrule
+  $y$ & $1$ & $3.2$ & $4.8$ & $7$ \\
+  \bottomrule
+\end{tabular}
+
+\vspace{6pt}
+Two models are proposed:
+\[
+  M_1(x) = 0.2x^3 - 0.9x^2 + 2.9x + 1, \qquad M_2(x) = 2x + 1
+\]
+Models are scored using
+\[
+  J = \sum (y - \hat{y})^2 + \lambda \sum_i a_i^2,
+\]
+where the second sum runs over the model's coefficients of $x$, $x^2$, and $x^3$.
+
+\vspace{10pt}
+(a) For $\lambda = 1$, calculate the score $J$ for each model. Which model does the scoring rule select?
+
+\vspace{10pt}
+(b) Which model fits the training data better? Explain why the score $J$ nevertheless selects the other model, and what the term $\lambda \sum_i a_i^2$ is for.
+\end{questionbox}
+
+\subhead{Part (a) --- Calculation of Regularized Score $J$ for $M_1$ and $M_2$ ($\lambda = 1$)}
+
+\stepitem{Given}{Training points $\{(0,1),\ (1,3.2),\ (2,4.8),\ (3,7)\}$, penalty parameter $\lambda = 1$, and candidate models:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item $M_1(x) = 0.2x^3 - 0.9x^2 + 2.9x + 1$, with non-intercept coefficients $(a_1, a_2, a_3) = (2.9,\ -0.9,\ 0.2)$.
+  \item $M_2(x) = 2x + 1$, with non-intercept coefficients $(a_1, a_2, a_3) = (2,\ 0,\ 0)$.
+\end{itemize}}
+
+\stepitem{Formula}{%
+\[
+  J(M) = \underbrace{\sum_{k=1}^{4} \left(y_k - \hat{y}_k\right)^2}_{\mathrm{RSS}} + \lambda \underbrace{\left(a_1^2 + a_2^2 + a_3^2\right)}_{\text{Complexity Penalty}}
+\]}
+
+\stepitem{Solution}{We evaluate the predicted values $\hat{y}_k = M(x_k)$ and squared residuals $(y_k - \hat{y}_k)^2$ at each training point:}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}C{1.2cm} C{1.5cm} C{2.6cm} C{2.8cm} C{2.6cm} C{2.8cm}@{}}
+  \toprule
+  \rowcolor{IMLCTint}
+  \textbf{\color{IMLCNavy}$x_k$} & \textbf{\color{IMLCNavy}$y_k$} & \textbf{\color{IMLCNavy}$\hat{y}_k = M_1(x_k)$} & \textbf{\color{IMLCNavy}$(y_k - M_1(x_k))^2$} & \textbf{\color{IMLCNavy}$\hat{y}_k = M_2(x_k)$} & \textbf{\color{IMLCNavy}$(y_k - M_2(x_k))^2$} \\
+  \midrule
+  $0$ & $1$   & $0.2(0) - 0.9(0) + 2.9(0) + 1 = 1.0$   & $(1 - 1.0)^2 = 0$ & $2(0) + 1 = 1$ & $(1 - 1)^2 = 0$ \\
+  $1$ & $3.2$ & $0.2(1) - 0.9(1) + 2.9(1) + 1 = 3.2$   & $(3.2 - 3.2)^2 = 0$ & $2(1) + 1 = 3$ & $(3.2 - 3)^2 = 0.04$ \\
+  $2$ & $4.8$ & $0.2(8) - 0.9(4) + 2.9(2) + 1 = 4.8$   & $(4.8 - 4.8)^2 = 0$ & $2(2) + 1 = 5$ & $(4.8 - 5)^2 = 0.04$ \\
+  $3$ & $7$   & $0.2(27) - 0.9(9) + 2.9(3) + 1 = 7.0$  & $(7 - 7.0)^2 = 0$ & $2(3) + 1 = 7$ & $(7 - 7)^2 = 0$ \\
+  \midrule
+  \rowcolor{IMLCTint}
+  \textbf{Sum} & --- & --- & $\mathbf{\mathrm{RSS}_1 = 0}$ & --- & $\mathbf{\mathrm{RSS}_2 = 0.08}$ \\
+  \bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+Now compute the regularization penalty and total score $J$ for each model with $\lambda = 1$:
+\begin{align*}
+  \textbf{Model } M_1:\quad \sum_i a_i^2 &= 2.9^2 + (-0.9)^2 + 0.2^2 = 8.41 + 0.81 + 0.04 = 9.26 \\
+  J(M_1) &= \mathrm{RSS}_1 + 1 \cdot (9.26) = 0 + 9.26 = \mathbf{9.26} \\[6pt]
+  \textbf{Model } M_2:\quad \sum_i a_i^2 &= 2^2 + 0^2 + 0^2 = 4 \\
+  J(M_2) &= \mathrm{RSS}_2 + 1 \cdot (4) = 0.08 + 4 = \mathbf{4.08}
+\end{align*}
+Since model selection minimizes the score $J$ and $J(M_2) = 4.08 < 9.26 = J(M_1)$, the scoring rule selects \textbf{Model $M_2$}.
+
+\subhead{Part (b) --- Training Fit vs.\ Regularized Selection and Purpose of $\lambda \sum_i a_i^2$}
+
+\stepitem{Solution}{%
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Which model fits the training data better:} \textbf{Model $M_1$} fits the training data better, achieving zero training error ($\mathrm{RSS}_1 = 0$, interpolating all four points exactly) compared to $M_2$'s small residual error ($\mathrm{RSS}_2 = 0.08$).
+  \item \textbf{Why $J$ selects $M_2$ instead:} With only $4$ data points, a cubic polynomial ($4$ free parameters) has enough degrees of freedom to pass through every point exactly, fitting minor random noise ($+0.2$ at $x=1$ and $-0.2$ at $x=2$) around an underlying linear trend $y \approx 2x + 1$. This requires large, oscillating polynomial coefficients ($a_1 = 2.9,\ a_2 = -0.9,\ a_3 = 0.2$), incurring a large complexity penalty ($9.26$) that far outweighs the tiny $0.08$ reduction in training error.
+  \item \textbf{Purpose of the term $\lambda \sum_i a_i^2$:} This is an \textbf{$L_2$ regularization penalty} (also known as \emph{weight decay} or \emph{Ridge penalty}). Its purpose is to \textbf{penalize overly complex models with large coefficients and prevent overfitting}, encouraging smoother, simpler functions that generalize more reliably to unseen test data rather than memorizing noise in the training sample.
+\end{itemize}}
+
+\begin{answerbox}
+\textbf{(a)} $J(M_1) = 0 + 1 \cdot (2.9^2 + (-0.9)^2 + 0.2^2) = \mathbf{9.26}$; $J(M_2) = 0.08 + 1 \cdot (2^2) = \mathbf{4.08}$. Because $4.08 < 9.26$, the scoring rule selects \textbf{Model $M_2$}.\\[4pt]
+\textbf{(b)} \textbf{Model $M_1$} fits the training data better ($\mathrm{RSS}_1 = 0 < 0.08$), but $J$ selects \textbf{$M_2$} because $M_1$'s large coefficients incur a much heavier penalty ($9.26$ vs.\ $4$) for only a $0.08$ error reduction. The term $\lambda \sum_i a_i^2$ is an \textbf{$L_2$ regularization (Ridge) penalty} that constrains coefficient magnitudes to control model complexity and prevent overfitting to noise.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM D
+% ==============================================================================
+\label{prob:D}
+\problemheader{Problem D}{5 Points}{The Price of Drift}
+
+\begin{questionbox}
+A language model is trained to maximise a fixed reward so that its outputs better match desired qualities, such as being helpful and aligned with human preferences. Without a constraint, however, the model may drift far from its trusted starting point, the reference model, and learn to game the reward rather than produce genuinely good answers.
+
+\vspace{6pt}
+Let $t \ge 0$ measure the drift from the reference model. Suppose the reward is $rt$ and the drift penalty is $\beta t^2$, with $r, \beta > 0$. The resulting loss is
+\[
+  L(t) = -rt + \beta t^2
+\]
+and training chooses the value of $t$ that minimizes it. In real systems, drift is typically measured using KL divergence; here we use $t^2$ for simplicity.
+
+\vspace{10pt}
+(a) Find the shift $t^*$ that minimizes the loss, and the loss value it reaches.
+
+\vspace{10pt}
+(b) What happens to $t^*$ as $\beta \rightarrow 0$ and as $\beta \rightarrow \infty$? Explain in one or two sentences what each case means for the language model.
+
+\vspace{10pt}
+(c) The reward estimate $r$ is noisy: the engineers only know that $0 < r \le r_{\max}$. They require the shift to stay below a safety limit $T$ no matter what $r$ turns out to be. Show that this is guaranteed exactly when $\beta \ge \dfrac{r_{\max}}{2T}$.
+
+\vspace{10pt}
+(d) What does the term $\lambda \sum_i a_i^2$ from Problem C have in common with the penalty term $\beta t^2$ here?
+\end{questionbox}
+
+\subhead{Part (a) --- Optimal Shift $t^*$ and Minimum Loss $L(t^*)$}
+
+\stepitem{Given}{Loss function $L(t) = -rt + \beta t^2$ defined on $t \ge 0$, with fixed parameters $r > 0$ and $\beta > 0$.}
+
+\stepitem{Formula}{First- and second-derivative optimality tests for a smooth convex function on $[0,\infty)$:
+\[
+  \frac{dL}{dt}(t^*) = 0 \qquad \text{and} \qquad \frac{d^2L}{dt^2}(t^*) > 0
+\]}
+
+\stepitem{Solution}{Differentiating $L(t)$ with respect to $t$:
+\[
+  \frac{dL}{dt} = -r + 2\beta t
+\]
+Setting the first derivative to zero yields the stationary point:
+\[
+  -r + 2\beta t^* = 0 \implies t^* = \frac{r}{2\beta}
+\]
+Since $r > 0$ and $\beta > 0$, we have $t^* > 0$, so $t^*$ lies strictly inside the feasible domain $t \ge 0$. Furthermore, $\dfrac{d^2L}{dt^2} = 2\beta > 0$ everywhere, confirming that $L(t)$ is strictly convex and $t^* = \dfrac{r}{2\beta}$ is the unique global minimizer.
+
+Substituting $t^* = \dfrac{r}{2\beta}$ back into $L(t)$ gives the minimum loss value:
+\begin{align*}
+  L(t^*) &= -r\left(\frac{r}{2\beta}\right) + \beta\left(\frac{r}{2\beta}\right)^2 \\
+  &= -\frac{r^2}{2\beta} + \frac{r^2}{4\beta} = -\frac{r^2}{4\beta}
+\end{align*}}
+
+\subhead{Part (b) --- Asymptotic Behavior as $\beta \rightarrow 0$ and $\beta \rightarrow \infty$}
+
+\stepitem{Given}{Optimal shift $t^*(\beta) = \dfrac{r}{2\beta}$ for fixed $r > 0$.}
+
+\stepitem{Solution}{%
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{As $\beta \rightarrow 0^+$:} $\lim_{\beta \rightarrow 0^+} t^* = \lim_{\beta \rightarrow 0^+} \dfrac{r}{2\beta} = +\infty$. With virtually no drift penalty, the model shifts arbitrarily far from the reference model to maximize raw reward, leading to \emph{reward hacking} (gaming the reward proxy) and producing degenerate, unnatural, or incoherent outputs.
+  \item \textbf{As $\beta \rightarrow \infty$:} $\lim_{\beta \rightarrow \infty} t^* = \lim_{\beta \rightarrow \infty} \dfrac{r}{2\beta} = 0$. An infinitely strong drift penalty forces the model to remain virtually identical to the initial reference model ($t^* \rightarrow 0$), preventing any alignment updates or adaptation toward the reward signal.
+\end{itemize}}
+
+\subhead{Part (c) --- Derivation of the Exact Safety Bound $\beta \ge \dfrac{r_{\max}}{2T}$}
+
+\stepitem{Given}{Uncertain reward $r \in (0,\ r_{\max}]$ with $r_{\max} > 0$, safety threshold $T > 0$, and optimal shift $t^*(r) = \dfrac{r}{2\beta}$.}
+
+\stepitem{Solution}{We require the worst-case shift across all possible values of $r \in (0, r_{\max}]$ to stay within the safety limit $T$ (interpreting ``below a safety limit $T$'' as $t^*(r) \le T$ for all $r \in (0, r_{\max}]$, matching the non-strict inequality $\beta \ge \dfrac{r_{\max}}{2T}$):
+\begin{enumerate}[leftmargin=1.6em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Monotonicity in $r$:} Because $\beta > 0$, the optimal shift $t^*(r) = \dfrac{r}{2\beta}$ is strictly increasing with $r$. Therefore, on the interval $0 < r \le r_{\max}$, the maximum possible shift occurs at the upper endpoint $r = r_{\max}$:
+  \[
+    \max_{0 < r \le r_{\max}} t^*(r) = t^*(r_{\max}) = \frac{r_{\max}}{2\beta}
+  \]
+  \item \textbf{Equivalence of the safety constraint:} Consequently, $t^*(r) \le T$ holds for \emph{every} $r \in (0, r_{\max}]$ if and only if it holds at the worst-case reward $r = r_{\max}$:
+  \[
+    \forall r \in (0, r_{\max}],\ \frac{r}{2\beta} \le T \iff \frac{r_{\max}}{2\beta} \le T
+  \]
+  \item \textbf{Solving for $\beta$:} Since $\beta > 0$ and $T > 0$, multiplying both sides by $\dfrac{\beta}{T} > 0$ yields:
+  \[
+    \frac{r_{\max}}{2T} \le \beta \iff \beta \ge \frac{r_{\max}}{2T}
+  \]
+\end{enumerate}
+Thus, the safety limit is guaranteed across all possible rewards $0 < r \le r_{\max}$ \textbf{if and only if} $\beta \ge \dfrac{r_{\max}}{2T}$.}
+
+\subhead{Part (d) --- Conceptual Parallel Between $\lambda \sum_i a_i^2$ and $\beta t^2$}
+
+\stepitem{Solution}{Both terms serve as \textbf{quadratic ($L_2$) regularization penalties} anchored at a simple or trusted baseline:
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt, topsep=2pt]
+  \item Each term adds a \textbf{squared Euclidean deviation} from an anchor point---measuring distance from zero weights ($\mathbf{a} = \mathbf{0}$) in Problem C and drift from the trusted reference policy ($t = 0$) in Problem D---multiplied by a tunable hyperparameter ($\lambda$ or $\beta$).
+  \item In both settings, this quadratic penalty creates a smooth trade-off between optimizing an empirical performance objective (minimizing training residual error or maximizing reward) and preventing overfitting or over-optimization (exploiting noise in finite training data or hacking an imperfect reward signal), thereby preserving generalization and reliability.
+\end{itemize}}
+
+\begin{answerbox}
+\textbf{(a)} Optimal shift: $t^* = \mathbf{\dfrac{r}{2\beta}}$; minimum loss value: $L(t^*) = \mathbf{-\dfrac{r^2}{4\beta}}$.\\[4pt]
+\textbf{(b)} As $\beta \rightarrow 0$, $t^* \rightarrow \mathbf{\infty}$ (the model drifts arbitrarily far from the reference model and games the reward, degrading output quality); as $\beta \rightarrow \infty$, $t^* \rightarrow \mathbf{0}$ (the model stays frozen at the reference model and ignores the reward signal).\\[4pt]
+\textbf{(c)} Since $t^*(r) = \dfrac{r}{2\beta}$ increases strictly with $r$, its worst-case value over $0 < r \le r_{\max}$ is $\dfrac{r_{\max}}{2\beta}$. Requiring $\dfrac{r_{\max}}{2\beta} \le T$ (with $\beta, T > 0$) rearranges directly to $\beta \ge \mathbf{\dfrac{r_{\max}}{2T}}$.\\[4pt]
+\textbf{(d)} Both are \textbf{quadratic ($L_2$) regularization penalties} weighted by a hyperparameter ($\lambda$ or $\beta$) that penalize squared deviation from a safe baseline ($\mathbf{a} = \mathbf{0}$ or $t = 0$) to prevent overfitting to noise or reward hacking.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM E
+% ==============================================================================
+\label{prob:E}
+\problemheader{Problem E}{5 Points}{Farming Advice}
+
+\begin{questionbox}
+An organisation wants to introduce a machine-learning system for farmers in rural Nepal. A farmer provides information about a crop, and the system recommends whether to irrigate, apply treatment, wait, or contact an expert. The organisation wants to deploy an off-the-shelf large language model, such as ChatGPT, Claude, or Gemini. Discuss three opportunities and three risks of introducing this system.
+\end{questionbox}
+
+\subhead{Analysis of Deploying an Off-the-Shelf LLM for Rural Agricultural Advisory in Nepal}
+
+\stepitem{Context}{An agricultural extension initiative in rural Nepal seeks to provide actionable crop-management recommendations (\emph{irrigate}, \emph{apply treatment}, \emph{wait}, or \emph{contact an expert}) using a general-purpose, off-the-shelf foundation model rather than a custom-trained local agronomy model.}
+
+\stepitem{Three Key Opportunities}{%
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Immediate, Scalable Access to Expert-Level Knowledge in Underserved Regions:} Rural hill and mountain districts in Nepal often face severe shortages of trained agricultural extension officers and long travel distances to advisory centers. An off-the-shelf LLM can deliver 24/7, low-cost guidance simultaneously to thousands of smallholder farmers via basic mobile interfaces, bridging critical information gaps without waiting years for in-person staffing expansion.
+  \item \textbf{Natural-Language Interaction in Local Languages and Flexible Multimodal Inputs:} Modern foundation models understand conversational queries in Nepali (and increasingly regional languages/dialects) without requiring farmers to navigate rigid menus or technical jargon. Farmers can describe symptoms in plain words---or even share smartphone photos of diseased leaves and soil conditions---making decision support accessible across varying levels of digital and formal literacy.
+  \item \textbf{Rapid Deployment Without Costly Custom Dataset Collection or Model Training:} Building a specialized agricultural ML system from scratch requires years of localized agronomic data collection, labelling, and model engineering. Deploying an existing pre-trained LLM eliminates upfront training costs and enables immediate piloting, allowing the organization to focus resources on farmer onboarding, human-in-the-loop escalation (\emph{contact an expert}), and local feedback collection.
+\end{enumerate}}
+
+\stepitem{Three Key Risks}{%
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Lack of Hyper-Local Context and Hallucinated or Unsafe Recommendations:} General-purpose LLMs are trained primarily on global internet text and lack real-time awareness of Nepal's highly diverse microclimates (Terai plains vs.\ mid-hills vs.\ high mountains), local soil chemistry, altitude-specific pest outbreaks, or locally approved agrochemicals. If the model hallucinates or recommends an inappropriate chemical treatment, excessive dosage, or poorly timed irrigation, it can cause direct crop failure, financial ruin for subsistence farmers, soil/water contamination, or human health hazards.
+  \item \textbf{Digital Divide, Connectivity Barriers, and Linguistic/Literacy Exclusion:} Reliable high-speed mobile internet, smartphones, and electricity are unevenly distributed across rural Nepal. Furthermore, off-the-shelf LLMs perform noticeably worse in Nepali and minority indigenous languages (e.g., Maithili, Bhojpuri, Tamang, Tharu) than in English, risking misinterpretation of nuanced symptom descriptions and disproportionately excluding the poorest, non-Nepali-speaking, or non-literate farmers.
+  \item \textbf{Over-Reliance (Automation Bias) and Erosion of Local Agronomy \& Accountability:} Farmers may treat confident-sounding LLM responses as infallible authority, neglecting traditional ecological knowledge or failing to escalate critical cases to human experts. At the same time, off-the-shelf models have opaque reasoning, shifting proprietary behavior, and no built-in legal or institutional accountability when bad advice leads to harvest loss---and even an accurate recommendation to \emph{apply treatment} or \emph{irrigate} may fail if local input supply chains or irrigation infrastructure are unavailable.
+\end{enumerate}}
+
+\begin{answerbox}[Conclusion]
+\textbf{Three Opportunities:}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=1pt]
+  \item \textbf{24/7 Scalable Extension Reach:} Provides immediate, low-cost agronomic guidance to remote communities where human agricultural officers are scarce.
+  \item \textbf{Accessible Conversational \& Multilingual Interface:} Allows farmers to ask questions naturally in Nepali (and share crop photos) without needing technical expertise.
+  \item \textbf{Zero Upfront Training Cost \& Fast Deployment:} Avoids the high expense and delay of collecting local training datasets and building custom ML models from scratch.
+\end{enumerate}
+\textbf{Three Risks:}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=1pt]
+  \item \textbf{Hallucinations \& Lack of Local Specificity:} Ignorance of Nepal's microclimates, altitudes, soil conditions, and regulated pesticides can lead to harmful recommendations and severe crop or financial loss.
+  \item \textbf{Connectivity, Language \& Literacy Barriers:} Poor rural internet access and weaker LLM performance in Nepali and regional dialects risk excluding the most vulnerable farmers.
+  \item \textbf{Automation Bias \& Lack of Accountability:} Over-trusting fluent AI outputs can undermine local farming expertise and delay human intervention, with unclear responsibility when advice fails.
+\end{enumerate}
+\end{answerbox}
+
+\end{document}
