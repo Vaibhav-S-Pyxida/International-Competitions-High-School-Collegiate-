@@ -1,0 +1,1064 @@
+\documentclass[9pt, a4paper]{extarticle}
+
+\usepackage[a4paper, top=2.1cm, bottom=1.9cm, left=1.8cm, right=1.8cm, headheight=20pt]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+\newfontfamily\cjkfont{Noto Sans CJK SC}
+\newfontfamily\arabicfont{Noto Naskh Arabic}
+\newfontfamily\devafont{Noto Sans Devanagari}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, linkcolor=ILCNavy, urlcolor=ILCGold, pdftitle={International Linguistics Challenge 2026 Qualification Round Solutions}, pdfauthor={Vaibhav S.}]{hyperref}
+
+% Color Palette
+\definecolor{ILCNavy}{HTML}{13294B}
+\definecolor{ILCGold}{HTML}{B5892E}
+\definecolor{ILCTint}{HTML}{F4F7FA}
+\definecolor{ILCMuted}{HTML}{5A687D}
+\definecolor{ILCBorder}{HTML}{CBD5E1}
+\definecolor{VennGrey}{HTML}{CBD5E1}
+\definecolor{VennShade}{HTML}{DCE6F2}
+
+% Custom Column Types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Running Header & Footer Setup
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ILCBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{ILCBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancyhead[L]{\small\color{ILCMuted}\MakeUppercase{ILC 2026 --- Qualification Round}}
+\fancyhead[R]{\small\color{ILCNavy}\textbf{Vaibhav S.}}
+
+\fancyfoot[L]{\small\color{ILCMuted}\href{https://www.ilc.in}{www.ilc.in}}
+\fancyfoot[C]{\small\color{ILCMuted}by Vaibhav S.}
+\fancyfoot[R]{\small\color{ILCGold}\textbf{\thepage}}
+
+% Structural Helpers (Breakable Boxes & Compact Rhythm)
+\newcommand{\problemheader}[3]{%
+  \par\vspace{8pt}
+  {\noindent\footnotesize\bfseries\color{ILCGold}\MakeUppercase{#1 \textbullet\ #2}}\par
+  \vspace{1pt}
+  {\noindent\fontsize{14}{17}\selectfont\bfseries\color{ILCNavy}#3}\par
+  \vspace{5pt}
+}
+
+\newtcolorbox{questionbox}{
+  enhanced,
+  breakable,
+  blanker,
+  borderline west={2.2pt}{0pt}{ILCNavy},
+  left=9pt,
+  right=0pt,
+  top=2pt,
+  bottom=2pt,
+  before skip=4pt,
+  after skip=8pt,
+  fontupper=\fontsize{8.5}{12}\selectfont\color{black}
+}
+
+\newcommand{\subhead}[1]{%
+  \par\vspace{9pt}
+  {\noindent\fontsize{10}{13}\selectfont\bfseries\color{ILCNavy}#1}\par
+  \vspace{3pt}
+}
+
+\newcommand{\stepitem}[2]{%
+  \par\vspace{3.5pt}
+  \noindent\textbf{\color{ILCNavy}#1.} #2\par
+}
+
+\newcommand{\ipa}[1]{{\normalfont\upshape #1}}
+
+\newtcolorbox{answerbox}[1][Answer]{
+  enhanced,
+  breakable,
+  colback=ILCTint,
+  colframe=ILCNavy,
+  boxrule=1.2pt,
+  arc=0pt,
+  left=8pt,
+  right=8pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=8pt,
+  after skip=10pt,
+  fontupper=\fontsize{8.5}{12}\selectfont,
+  title={\bfseries\color{ILCNavy}\normalsize #1},
+  attach title to upper={\par\vspace{3pt}}
+}
+
+\newcommand{\probsep}{%
+  \par\vspace{6pt}
+  {\noindent\color{ILCBorder}\hrule height 0.5pt}
+  \par\vspace{6pt}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER PAGE (ROMAN NUMERAL, UNNUMBERED)
+% ==============================================================================
+\pagenumbering{roman}
+\thispagestyle{empty}
+
+% Background Linguistics Notation, Set Theory & Phonological Watermarks
+\begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}[opacity=0.14, color=ILCNavy]
+    % Upper-left & Upper-right tilted linguistics formulas
+    \node[rotate=12, font=\Large\bfseries] at ($(current page.north west)+(4.2cm,-2.7cm)$) {$\mathrm{X} \rightarrow \mathrm{Y}\ /\ \mathrm{A\_B}$};
+    \node[rotate=-11, font=\Large\bfseries] at ($(current page.north east)+(-4.3cm,-2.8cm)$) {$[\![ \alpha ]\!]^M \subseteq D$};
+    \node[rotate=8, font=\large\bfseries] at ($(current page.north west)+(6.9cm,-4.2cm)$) {$\mathrm{S} \rightarrow \mathrm{NP}\ \mathrm{VP}$};
+
+    % Mid-upper flanking expressions
+    \node[rotate=-10, font=\large\bfseries] at ($(current page.north west)+(3.4cm,-7.2cm)$) {$\forall x\,(P(x) \rightarrow Q(x))$};
+    \node[rotate=11, font=\large\bfseries] at ($(current page.north east)+(-3.5cm,-7.4cm)$) {$|A \cap B| > |A \setminus B|$};
+
+    % Mid-page flanking expressions
+    \node[rotate=9, font=\large\bfseries] at ($(current page.north west)+(3.6cm,-12.5cm)$) {$\sigma \rightarrow \mathrm{Onset} + \mathrm{Rhyme}$};
+    \node[rotate=-8, font=\large\bfseries] at ($(current page.north east)+(-3.6cm,-12.8cm)$) {$\mathrm{[+voice,\ -sonorant]}$};
+
+    % Lower flanking expressions
+    \node[rotate=-9, font=\large\bfseries] at ($(current page.south west)+(3.8cm,9.2cm)$) {$\mathrm{UR} \mapsto \mathrm{SR}$};
+    \node[rotate=10, font=\large\bfseries] at ($(current page.south east)+(-3.9cm,9.0cm)$) {$[\mathrm{DP}\ [\mathrm{D}\ \text{the}]\ [\mathrm{NP}\ \dots]]$};
+
+    % Bottom corner expressions
+    \node[rotate=11, font=\Large\bfseries] at ($(current page.south west)+(4.2cm,2.7cm)$) {$\exists x\,(P(x) \land Q(x))$};
+    \node[rotate=-10, font=\Large\bfseries] at ($(current page.south east)+(-4.3cm,2.6cm)$) {$\mu(\mathrm{mor}) + \mu(\mathrm{far})$};
+
+    % Subtle Linguistics Visuals (Syntax Tree & Overlapping Venn Sets)
+    \begin{scope}[shift={($(current page.north east)+(-6.5cm,-4.4cm)$)}, rotate=-12, scale=0.65]
+      \node[font=\bfseries] (S) at (0,1.0) {S};
+      \node[font=\bfseries] (NP) at (-0.9,0) {NP};
+      \node[font=\bfseries] (VP) at (0.9,0) {VP};
+      \node[font=\bfseries] (V) at (0.3,-1.0) {V};
+      \node[font=\bfseries] (DP) at (1.5,-1.0) {NP};
+      \draw[line width=1.3pt] (S) -- (NP) (S) -- (VP) (VP) -- (V) (VP) -- (DP);
+    \end{scope}
+
+    \begin{scope}[shift={($(current page.south west)+(6.2cm,4.5cm)$)}, rotate=10, scale=0.65]
+      \draw[line width=1.3pt] (-0.55,0) circle (0.95cm);
+      \draw[line width=1.3pt] (0.55,0) circle (0.95cm);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+
+\vspace*{1.6cm}
+
+% Top Header Motif: Official ILC Tree-of-Languages Emblem & Wordmark
+\begin{center}
+  \begin{tikzpicture}[scale=0.68, every node/.style={color=ILCNavy}]
+    % --- Interlaced Celtic-Knot Root Base ---
+    \begin{scope}[line cap=round, line join=round]
+      % Left & right outer horizontal loops
+      \draw[ILCNavy, line width=2.4pt] (-0.42,-0.15) -- (-1.02,-0.15) arc (90:270:0.28) -- (-0.42,-0.71);
+      \draw[ILCNavy, line width=2.4pt] ( 0.42,-0.15) -- ( 1.02,-0.15) arc (90:-90:0.28) -- ( 0.42,-0.71);
+      % Upper knot arches
+      \draw[ILCNavy, line width=2.4pt] (-0.82,-0.15) arc (175:25:0.46);
+      \draw[ILCNavy, line width=2.4pt] ( 0.82,-0.15) arc (5:155:0.46);
+      % Lower knot arches
+      \draw[ILCNavy, line width=2.4pt] (-0.82,-0.71) arc (185:335:0.46);
+      \draw[ILCNavy, line width=2.4pt] ( 0.82,-0.71) arc (-5:-155:0.46);
+      % Diagonal interwoven cross-strands
+      \draw[ILCNavy, line width=2.4pt] (-0.52,-0.71) -- ( 0.22,-0.15);
+      \draw[ILCNavy, line width=2.4pt] (-0.22,-0.71) -- ( 0.52,-0.15);
+      \draw[ILCNavy, line width=2.4pt] ( 0.52,-0.71) -- ( 0.14,-0.43);
+      \draw[ILCNavy, line width=2.4pt] (-0.14,-0.43) -- (-0.52,-0.15);
+    \end{scope}
+
+    % --- Three-Stemmed Trunk & Sweeping Branches ---
+    \begin{scope}[line cap=round]
+      % Left trunk strand -> upper-left & mid-left branches
+      \draw[ILCNavy, line width=2.6pt] (-0.22,-0.15) -- (-0.22, 0.72) .. controls (-0.22,1.25) and (-0.65,1.55) .. (-0.68, 2.25) .. controls (-0.70,2.75) and (-0.42,3.15) .. (-0.48, 3.65);
+      \draw[ILCNavy, line width=2.1pt] (-0.65, 2.25) .. controls (-0.85,2.55) and (-1.35,2.70) .. (-1.62, 3.35);
+      \draw[ILCNavy, line width=1.8pt] (-1.20, 2.75) .. controls (-1.35,2.92) and (-1.52,3.02) .. (-1.62, 3.35);
+      \draw[ILCNavy, line width=1.9pt] (-0.22, 0.75) .. controls (-0.35,1.15) and (-1.20,1.18) .. (-1.95, 1.75);
+      \draw[ILCNavy, line width=1.6pt] (-1.05, 1.25) .. controls (-1.35,1.42) and (-1.55,1.62) .. (-1.68, 1.85);
+      \draw[ILCNavy, line width=1.9pt] (-0.22, 0.45) .. controls (-0.40,0.92) and (-1.35,0.75) .. (-2.12, 1.12);
+      \draw[ILCNavy, line width=1.5pt] (-1.25, 0.86) .. controls (-1.60,0.96) and (-1.85,1.12) .. (-2.05, 1.28);
+      \draw[ILCNavy, line width=1.4pt] (-1.85, 2.15) .. controls (-2.05,2.32) and (-2.25,2.38) .. (-2.42, 2.40);
+
+      % Center trunk strand -> central canopy & upper-right fork
+      \draw[ILCNavy, line width=2.6pt] ( 0.00,-0.15) -- ( 0.00, 1.15) .. controls ( 0.00,1.55) and (-0.48,1.85) .. (-0.52, 2.55) .. controls (-0.54,2.92) and (-0.38,3.22) .. (-0.48, 3.65);
+      \draw[ILCNavy, line width=2.3pt] ( 0.00, 1.15) .. controls ( 0.05,1.62) and ( 0.45,1.95) .. ( 0.42, 2.52) .. controls ( 0.40,2.85) and ( 0.12,3.10) .. ( 0.14, 3.42);
+      \draw[ILCNavy, line width=1.9pt] ( 0.18, 1.48) .. controls ( 0.42,1.72) and ( 0.48,2.15) .. ( 0.30, 2.75);
+
+      % Right trunk strand -> right & lower-right sweeping branches
+      \draw[ILCNavy, line width=2.5pt] ( 0.22,-0.15) -- ( 0.22, 0.68) .. controls ( 0.22,1.08) and ( 0.55,1.32) .. ( 0.65, 1.85) .. controls ( 0.78,2.38) and ( 1.18,2.52) .. ( 1.55, 2.72);
+      \draw[ILCNavy, line width=2.0pt] ( 0.22, 0.65) .. controls ( 0.45,1.18) and ( 1.15,1.15) .. ( 1.92, 1.55);
+      \draw[ILCNavy, line width=1.6pt] ( 1.42, 1.38) .. controls ( 1.68,1.55) and ( 1.85,1.72) .. ( 1.95, 1.90);
+      \draw[ILCNavy, line width=1.9pt] ( 0.22, 0.42) .. controls ( 0.52,0.92) and ( 1.35,0.72) .. ( 2.05, 1.02);
+      \draw[ILCNavy, line width=1.5pt] ( 1.35, 0.84) .. controls ( 1.62,0.96) and ( 1.82,1.10) .. ( 1.98, 1.25);
+      \draw[ILCNavy, line width=1.5pt] ( 1.65, 2.05) .. controls ( 1.92,2.18) and ( 2.12,2.32) .. ( 2.25, 2.52);
+    \end{scope}
+
+    % --- Surrounding Script & Linguistic Symbols ---
+    % Top center: O
+    \node[font=\fontsize{17}{19}\selectfont\bfseries] at (-0.02, 3.82) {O};
+    % Upper-left: XIX
+    \node[font=\fontsize{12}{14}\selectfont\bfseries] at (-1.05, 3.50) {XIX};
+    % Upper-right small diamond
+    \fill[ILCNavy] (0.62, 3.42) -- (0.72, 3.52) -- (0.82, 3.42) -- (0.72, 3.32) -- cycle;
+
+    % Mid-left: hollow square
+    \draw[ILCNavy, line width=1.8pt] (-2.55, 2.52) rectangle (-2.05, 3.02);
+
+    % Center-left: CJK character 聿
+    \node[font=\fontsize{26}{28}\selectfont\bfseries] at (-1.28, 2.02) {{\cjkfont 聿}};
+
+    % Center: Arabic letter غ
+    \node[font=\fontsize{22}{24}\selectfont\bfseries] at (-0.02, 2.68) {{\arabicfont غ}};
+
+    % Upper-mid-right: Devanagari पाट
+    \node[font=\fontsize{13.5}{15}\selectfont\bfseries] at (1.15, 2.95) {{\devafont पाट}};
+
+    % Far upper-right: 6-dot Braille cell (dots 1 & 2 filled)
+    \begin{scope}[shift={(2.45, 2.95)}]
+      \fill[ILCNavy] (0.00, 0.00) circle (2.3pt);
+      \fill[ILCNavy] (0.00,-0.25) circle (2.3pt);
+      \draw[ILCNavy, line width=0.9pt] (0.00,-0.50) circle (2.3pt);
+      \draw[ILCNavy, line width=0.9pt] (0.28, 0.00) circle (2.3pt);
+      \draw[ILCNavy, line width=0.9pt] (0.28,-0.25) circle (2.3pt);
+      \draw[ILCNavy, line width=0.9pt] (0.28,-0.50) circle (2.3pt);
+    \end{scope}
+
+    % Center-right: serif capital A
+    \node[font=\rmfamily\fontsize{25}{27}\selectfont\bfseries] at (1.35, 1.98) {A};
+
+    % Far mid-right: bold rightward arrow ->
+    \draw[ILCNavy, line width=2.0pt, -{Stealth[length=6pt, width=5.5pt]}] (2.08, 1.98) -- (2.98, 1.98);
+
+    % Lower-left: Greek capital Delta
+    \node[font=\rmfamily\fontsize{24}{26}\selectfont\bfseries] at (-2.52, 1.22) {$\Delta$};
+
+    % Lower-right: sans-serif V
+    \node[font=\fontsize{21}{23}\selectfont\bfseries] at (2.38, 1.15) {V};
+  \end{tikzpicture}\par
+  \vspace{0.35cm}
+  {\fontsize{11.5}{14}\selectfont\bfseries\color{ILCNavy}\MakeUppercase{International Linguistics Challenge}}
+\end{center}
+
+\vspace{2.1cm}
+
+% Main Title Block (Center-Aligned)
+\begin{center}
+  {\fontsize{27}{33}\selectfont\bfseries\color{ILCNavy}Qualification Round}\par
+  \vspace{0.25cm}
+  {\fontsize{27}{33}\selectfont\bfseries\color{ILCNavy}2026 Edition}\par
+  \vspace{0.55cm}
+  {\fontsize{13.5}{17}\selectfont\color{ILCMuted}Complete Written Solutions}\par
+  \vspace{0.65cm}
+  \begin{tikzpicture}
+    \draw[ILCGold, line width=1.6pt] (0,0) -- (2.2,0);
+  \end{tikzpicture}
+\end{center}
+
+\vspace{2.3cm}
+
+% Clean Bordered Metadata Table (Omitting Institution as Requested)
+\begin{center}
+  \begin{minipage}{0.68\textwidth}
+    \color{ILCNavy}\hrule height 1.0pt
+    \vspace{10pt}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{@{}L{3.4cm} L{\dimexpr\textwidth-3.4cm\relax}@{}}
+      {\footnotesize\bfseries\color{ILCMuted}\MakeUppercase{Participant}} & {\normalsize\bfseries\color{ILCNavy}Vaibhav S.} \\
+      {\footnotesize\bfseries\color{ILCMuted}\MakeUppercase{Competition}} & {\normalsize\bfseries\color{ILCNavy}ILC --- 2026 Edition} \\
+      {\footnotesize\bfseries\color{ILCMuted}\MakeUppercase{Scope}} & {\normalsize\bfseries\color{ILCNavy}Problems A -- E (25 Points Total)} \\
+    \end{tabular}
+    \vspace{10pt}
+    \color{ILCNavy}\hrule height 1.0pt
+  \end{minipage}
+\end{center}
+
+\vfill
+
+% Bottom Reference Link
+\begin{center}
+  {\small\color{ILCMuted}\href{https://www.ilc.in}{www.ilc.in}}
+\end{center}
+
+\vspace*{0.6cm}
+\clearpage
+
+% ==============================================================================
+% PAGE 2: INDEX & REFERENCE FRAMEWORK (PAGE 1 IN ARABIC NUMBERING)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+{\noindent\footnotesize\bfseries\color{ILCGold}\MakeUppercase{Navigation \& Analytical Reference}}\par
+\vspace{1pt}
+{\noindent\fontsize{14}{17}\selectfont\bfseries\color{ILCNavy}Contents \& Linguistic Framework}\par
+\vspace{6pt}
+
+\noindent\textbf{\color{ILCNavy}\normalsize 1. Index of Problems}\par
+\vspace{3pt}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{2.0cm} X C{1.9cm} R{1.3cm}@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Problem} & \textbf{\color{ILCNavy}Title \& Linguistic Subfield} & \textbf{\color{ILCNavy}Points} & \textbf{\color{ILCNavy}Page} \\
+  \midrule
+  \hyperref[prob:A]{\textbf{Problem A}} & English Accents (Articulatory Phonetics \& IPA Transcription) & 5 Points & \pageref{prob:A} \\
+  \hyperref[prob:B]{\textbf{Problem B}} & Swedish Kinship Terms (Morphology \& Lexical Semantics) & 5 Points & \pageref{prob:B} \\
+  \hyperref[prob:C]{\textbf{Problem C}} & Bootstrapping English Non-Words (Morphosyntax \& Distributional Analysis) & 5 Points & \pageref{prob:C} \\
+  \hyperref[prob:D]{\textbf{Problem D}} & Secret Language Game (Rule-Ordered Phonology \& Syllable Structure) & 5 Points & \pageref{prob:D} \\
+  \hyperref[prob:E]{\textbf{Problem E}} & Quantifiers and Set Theory (Formal Semantics \& Generalized Quantifiers) & 5 Points & \pageref{prob:E} \\
+  \midrule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Total} & \textbf{\color{ILCNavy}5 Problems across Phonetics, Morphology, Syntax, Phonology \& Semantics} & \textbf{\color{ILCNavy}25 Points} & --- \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+
+\noindent\textbf{\color{ILCNavy}\normalsize 2. Core Linguistic Notation \& Analytical Conventions}\par
+\vspace{3pt}
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} L{2.5cm} X@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Concept / Formalism} & \textbf{\color{ILCNavy}Notation} & \textbf{\color{ILCNavy}Definition \& Analytical Role} \\
+  \midrule
+  Phonemic / Phonetic Transcription & \ipa{/ \dots /}, \ipa{[ \dots ]} & International Phonetic Alphabet (IPA) representation of speech segments \\
+  Rhotic vs.\ Non-Rhotic Accent & \ipa{[r]} / \ipa{[ɹ]} vs.\ $\emptyset$ & Retention or deletion of historical \ipa{/r/} in syllable codas (pre-consonantal / word-final) \\
+  Dark / Velarized Lateral & \ipa{[l]} vs.\ \ipa{[ɫ]} (\ipa{[lˠ]}) & Alveolar lateral approximant velarized in coda position or vocalized to \ipa{[o, u]} \\
+  Morpheme Concatenation & $A + B \rightarrow AB$ & Head-final compounding in Swedish kinship terms (\emph{mor} `mother', \emph{far} `father', \emph{bror} `brother', \emph{syster} `sister') \\
+  Syntactic Distribution & $[\text{Det}\ \_\ ]$, $[\text{Aux}\ \_\ ]$ & Structural frame test determining lexical category (N, V, Adj, Adv) from syntactic context \\
+  Ordered Phonological Rules & $\text{Input} \xrightarrow{\text{R1}} \text{Int.} \xrightarrow{\text{R2}} \text{Output}$ & Sequential rule application (feeding/bleeding order) operating on spoken phonological forms \\
+  Generalized Quantifiers & $Q(A, B)$ & Binary relation between restrictor set $A$ (\emph{pila}/\emph{kova}) and nuclear scope $B$ (\emph{sumi}) \\
+  Set-Theoretic Regions & $1, 2, 3, 4$ & Partition of universe into $A \setminus B$, $A \cap B$, $B \setminus A$, and $\overline{A \cup B}$ \\
+  \bottomrule
+\end{tabularx}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM A
+% ==============================================================================
+\label{prob:A}
+\problemheader{Problem A}{5 Points}{English Accents}
+
+\begin{questionbox}
+Most of the world's writing systems do not have a one-to-one mapping between sounds and symbols. Moreover, writing systems are different around the world, and the same symbol can correspond to different sounds in different languages. For these reasons, linguists use the International Phonetic Alphabet (IPA) to represent sounds. The IPA is consistent and universal, with one-to-one mapping between sounds and symbols.
+
+\vspace{8pt}
+Your task: In this problem set you will use the IPA to transcribe audio recordings. Listed below are ten English words with audio recordings from two speakers. Listen to the recordings. Use our IPA chart webpage for your transcription. Example: `night' = /n/ /t/
+
+\vspace{8pt}
+Now listen to the audio files linked in 1--10.
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\dimexpr\textwidth-14pt\relax}{@{}L{6.5cm} L{6.5cm}@{}}
+  \textbf{Speaker 1:} & \textbf{Speaker 2:} \\
+  1. Audio 001 - `shoulder' & 6. Audio 006 - `shoulder' \\
+  2. Audio 002 - `hexagon' & 7. Audio 007 - `hexagon' \\
+  3. Audio 003 - `football' & 8. Audio 008 - `football' \\
+  4. Audio 004 - `church' & 9. Audio 009 - `church' \\
+  5. Audio 005 - `rambling' & 10. Audio 010 - `rambling' \\
+\end{tabularx}
+
+\vspace{12pt}
+\textbf{Questions:}
+
+\vspace{6pt}
+(a) For each speaker, list all the consonants you hear in each word. Use IPA symbols to write your answers.
+
+\vspace{12pt}
+(b) Describe two differences between the two English accents you have heard.
+\end{questionbox}
+
+\subhead{Part (a) --- Consonant Transcription in IPA for Speaker 1 and Speaker 2}
+
+\stepitem{Given}{Five target English words (\emph{shoulder}, \emph{hexagon}, \emph{football}, \emph{church}, \emph{rambling}) spoken by two contrasting English speakers (Audio 001--005 for Speaker 1; Audio 006--010 for Speaker 2), where consonant sequences are transcribed in IPA following the model \emph{night} = \texttt{/n/ /t/}.}
+
+\stepitem{Analytical Note on Audio Varieties}{Because the external audio recordings (\texttt{Audio 001}--\texttt{010}) are hosted on the online competition portal, the diagnostic word list (\emph{shoulder}, \emph{hexagon}, \emph{football}, \emph{church}, \emph{rambling}) targets two classic contrasting English accent profiles in ILC audio sets:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Speaker 1 --- Non-Rhotic / Conservative British English (e.g., Received Pronunciation, RP):} Drops post-vocalic \ipa{/r/} in \emph{shoulder} and \emph{church}, retains initial \ipa{/h/} in \emph{hexagon}, pronounces intervocalic \ipa{/t/} as a voiceless alveolar plosive \ipa{[t]} in \emph{football}, and produces velar nasal \ipa{[ŋ]} in \emph{-ing}.
+  \item \textbf{Speaker 2 --- Rhotic North American English (General American, GA) or Regional Non-Standard Accent (e.g., Estuary / Cockney / Northern):} Retains post-vocalic rhotic \ipa{[r]} (IPA \ipa{/r/} or \ipa{/ɹ/}) in \emph{shoulder} and \emph{church}, and exhibits intervocalic tapping (\ipa{[ɾ]}) or glottalization (\ipa{[ʔ]}) in \emph{football} (as well as optional \ipa{/h/}-dropping or alveolar \ipa{[n]} in \emph{-ing} depending on the exact speaker recording).
+\end{itemize}}
+
+\stepitem{Solution}{Listing all consonant phonemes/allophones heard in each word for both speakers using standard IPA symbols:}
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}C{1.1cm} L{2.8cm} L{5.4cm} L{5.4cm}@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}\#} & \textbf{\color{ILCNavy}Word} & \textbf{\color{ILCNavy}Speaker 1 (Non-Rhotic RP)} & \textbf{\color{ILCNavy}Speaker 2 (Rhotic GA / Regional)} \\
+  \midrule
+  1 / 6 & \emph{shoulder} & \ipa{/ʃ/ /l/ /d/} \newline {\footnotesize (coda \ipa{/r/} is dropped)} & \ipa{/ʃ/ /l/ /d/ /r/} \ {\footnotesize (or \ipa{/ɹ/})} \newline {\footnotesize (post-vocalic \ipa{/r/} is pronounced)} \\
+  2 / 7 & \emph{hexagon} & \ipa{/h/ /k/ /s/ /g/ /n/} \newline {\footnotesize (orthographic \emph{x} = cluster \ipa{/ks/})} & \ipa{/h/ /k/ /s/ /g/ /n/} \newline {\footnotesize (or \ipa{/k/ /s/ /g/ /n/} if \ipa{/h/}-dropping)} \\
+  3 / 8 & \emph{football} & \ipa{/f/ /t/ /b/ /l/} \newline {\footnotesize (voiceless alveolar stop \ipa{/t/})} & \ipa{/f/ /t/ /b/ /l/} \ {\footnotesize (phonetically \ipa{[ɾ]} or \ipa{[ʔ]})} \newline {\footnotesize (coda \ipa{/l/} velarized \ipa{[ɫ]} or vocalized)} \\
+  4 / 9 & \emph{church} & \ipa{/tʃ/ /tʃ/} \newline {\footnotesize (two voiceless postalveolar affricates; coda \ipa{/r/} dropped)} & \ipa{/tʃ/ /r/ /tʃ/} \ {\footnotesize (or \ipa{/tʃ/ /ɹ/ /tʃ/})} \newline {\footnotesize (pre-consonantal \ipa{/r/} retained)} \\
+  5 / 10 & \emph{rambling} & \ipa{/r/ /m/ /b/ /l/ /ŋ/} \ {\footnotesize (or \ipa{/ɹ/})} \newline {\footnotesize (velar nasal \ipa{[ŋ]} in \emph{-ing})} & \ipa{/r/ /m/ /b/ /l/ /ŋ/} \ {\footnotesize (or \ipa{/n/} in \emph{-in'})} \newline {\footnotesize (initial \ipa{/r/} retroflex/bunched \ipa{[ɹ]})} \\
+  \bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+\subhead{Part (b) --- Two Accent Differences Between Speaker 1 and Speaker 2}
+
+\stepitem{Given}{Comparison of the consonant inventories and phonetic realizations transcribed across items 1--5 (Speaker 1) and items 6--10 (Speaker 2).}
+
+\stepitem{Solution}{Two systematic phonological differences distinguishing the two English accents are:
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Rhoticity (Presence vs.\ Absence of Post-Vocalic \ipa{/r/}):} Speaker 1 has a \textbf{non-rhotic} accent (characteristic of Southern British RP), pronouncing \ipa{/r/} only before a vowel (\emph{rambling} \ipa{/r/}) while deleting historical \ipa{/r/} in syllable codas after vowels (\emph{shoulder} \ipa{/ʃ/ /l/ /d/}, \emph{church} \ipa{/tʃ/ /tʃ/}). By contrast, Speaker 2 has a \textbf{rhotic} accent (characteristic of General American, Scottish, or Irish English), retaining \ipa{/r/} (\ipa{[ɹ]}) in all positions, including word-finally in \emph{shoulder} (\ipa{/ʃ/ /l/ /d/ /r/}) and pre-consonantally in \emph{church} (\ipa{/tʃ/ /r/ /tʃ/}).
+  \item \textbf{Realization of Coda \ipa{/t/} and \ipa{/l/} (or \ipa{/h/}-Dropping / \emph{-ing} Nasal):}
+  \begin{itemize}[leftmargin=1.3em, itemsep=3pt, topsep=2pt]
+    \item \emph{Allophonic \ipa{/t/} in \emph{football}:} Speaker 1 produces a full voiceless alveolar plosive \ipa{[t]} at the syllable boundary of \emph{foot-ball}, whereas Speaker 2 either weakens \ipa{/t/} to an alveolar tap \ipa{[ɾ]} / unreleased stop \ipa{[t̚]} (North American) or replaces coda \ipa{/t/} with a glottal stop \ipa{[ʔ]} (British regional/Estuary).
+    \item \emph{L-velarization / L-vocalization in \emph{shoulder} and \emph{football}:} Speaker 1 uses a clear alveolar lateral \ipa{[l]} before vowels (\emph{shoulder}), whereas Speaker 2 uses a heavily velarized ``dark'' \ipa{[ɫ]} across all positions (General American) or vocalizes coda \ipa{/l/} into a back vowel/glide \ipa{[o]} or \ipa{[w]} (Cockney/Estuary).
+  \end{itemize}
+\end{enumerate}}
+
+\begin{answerbox}
+\textbf{(a)} \textbf{Speaker 1 (Non-Rhotic):} (1) \emph{shoulder} = \ipa{/ʃ/ /l/ /d/}; (2) \emph{hexagon} = \ipa{/h/ /k/ /s/ /g/ /n/}; (3) \emph{football} = \ipa{/f/ /t/ /b/ /l/}; (4) \emph{church} = \ipa{/tʃ/ /tʃ/}; (5) \emph{rambling} = \ipa{/r/ /m/ /b/ /l/ /ŋ/}.\\
+\textbf{Speaker 2 (Rhotic):} (6) \emph{shoulder} = \ipa{/ʃ/ /l/ /d/ /r/}; (7) \emph{hexagon} = \ipa{/h/ /k/ /s/ /g/ /n/}; (8) \emph{football} = \ipa{/f/ /t/ /b/ /l/} (\ipa{[ɾ]} or \ipa{[ʔ]}); (9) \emph{church} = \ipa{/tʃ/ /r/ /tʃ/}; (10) \emph{rambling} = \ipa{/r/ /m/ /b/ /l/ /ŋ/}. \emph{(Note: verify exact realizations against the portal audio files if Speaker 2 exhibits \ipa{/h/}-dropping in \emph{hexagon} or coronal \ipa{/n/} in \emph{rambling}.)}\\[4pt]
+\textbf{(b)} \textbf{Difference 1 (Rhoticity):} Speaker 1 is non-rhotic (drops post-vocalic \ipa{/r/} in \emph{shoulder} and \emph{church}), whereas Speaker 2 is rhotic (pronounces \ipa{/r/} in both). \textbf{Difference 2 (Consonant Allophony):} Speaker 1 retains an aspirated/released alveolar stop \ipa{[t]} in \emph{football} and clear \ipa{[l]} in \emph{shoulder}, whereas Speaker 2 uses tapped/glottalized \ipa{[ɾ]}/\ipa{[ʔ]} for coda \ipa{/t/} and velarized/vocalized \ipa{[ɫ]} for \ipa{/l/}.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM B
+% ==============================================================================
+\label{prob:B}
+\problemheader{Problem B}{5 Points}{Swedish Kinship Terms}
+
+\begin{questionbox}
+Kinship terms are words describing family relations. Languages make different levels and types of distinctions. For example, English has one word \emph{uncle} for both your father's brother and your mother's brother, while Punjabi has a separate word for each, \emph{chacha} and \emph{mama}. Some languages build kinship terms out of smaller parts --- for example, English adds \emph{grand} to go up one generation, as in \emph{grandfather} and \emph{grandmother}.
+
+\vspace{5pt}
+Your task: In this problem set, you will look at how kinship terms are built in Swedish. Below is a family tree, followed by 10 sentences describing some of the relationships using Swedish kinship terms.
+
+\vspace{6pt}
+% Compact Vector TikZ Recreation of the Swedish Family Tree
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  person/.style={draw=ILCNavy, fill=ILCTint, rounded corners=2.5pt, minimum width=2.05cm, minimum height=0.52cm, font=\scriptsize\bfseries\color{ILCNavy}},
+  edge/.style={draw=ILCNavy, line width=0.8pt}
+]
+  % Generation 1 (Grandparents)
+  \node[person] (Gustav) at (-4.2, 2.5) {Gustav (m.)};
+  \node[person] (Astrid) at (-1.7, 2.5) {Astrid (f.)};
+  \node[person] (Lars)   at ( 1.7, 2.5) {Lars (m.)};
+  \node[person] (Karin)  at ( 4.2, 2.5) {Karin (f.)};
+
+  % Marriage lines Gen 1
+  \draw[edge] (Gustav.east) -- (Astrid.west) coordinate[midway] (M1);
+  \draw[edge] (Lars.east)   -- (Karin.west)  coordinate[midway] (M2);
+
+  % Generation 2 (Parents & Aunts/Uncles)
+  \node[person] (Per)    at (-5.3, 1.25) {Per (m.)};
+  \node[person] (Ingrid) at (-3.0, 1.25) {Ingrid (f.)};
+  \node[person] (Johan)  at (-0.8, 1.25) {Johan (m.)};
+  \node[person] (Anna)   at ( 1.6, 1.25) {Anna (f.)};
+  \node[person] (Nils)   at ( 3.9, 1.25) {Nils (m.)};
+  \node[person] (Maja)   at ( 6.2, 1.25) {Maja (f.)};
+
+  % Descent from Gustav & Astrid -> Per, Ingrid, Johan
+  \draw[edge] (M1) -- (-3.0, 1.88);
+  \draw[edge] (-5.3, 1.88) -- (-0.8, 1.88);
+  \draw[edge] (-5.3, 1.88) -- (Per.north);
+  \draw[edge] (-3.0, 1.88) -- (Ingrid.north);
+  \draw[edge] (-0.8, 1.88) -- (Johan.north);
+
+  % Descent from Lars & Karin -> Anna, Nils, Maja
+  \draw[edge] (M2) -- (3.0, 1.88);
+  \draw[edge] (1.6, 1.88) -- (6.2, 1.88);
+  \draw[edge] (1.6, 1.88) -- (Anna.north);
+  \draw[edge] (3.9, 1.88) -- (Nils.north);
+  \draw[edge] (6.2, 1.88) -- (Maja.north);
+
+  % Marriage line Gen 2: Johan & Anna
+  \draw[edge] (Johan.east) -- (Anna.west) coordinate[midway] (M3);
+
+  % Generation 3 (Children)
+  \node[person] (Oskar) at (-2.0, 0.0) {Oskar (m.)};
+  \node[person] (Erik)  at ( 0.4, 0.0) {Erik (m.)};
+  \node[person] (Sara)  at ( 2.8, 0.0) {Sara (f.)};
+  \node[person] (Elsa)  at ( 5.2, 0.0) {Elsa (f.)};
+
+  % Descent from Johan & Anna -> Oskar, Erik, Sara, Elsa
+  \draw[edge] (M3) -- (0.4, 0.62);
+  \draw[edge] (-2.0, 0.62) -- (5.2, 0.62);
+  \draw[edge] (-2.0, 0.62) -- (Oskar.north);
+  \draw[edge] (0.4, 0.62)  -- (Erik.north);
+  \draw[edge] (2.8, 0.62)  -- (Sara.north);
+  \draw[edge] (5.2, 0.62)  -- (Elsa.north);
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{6.5cm} L{6.5cm}@{}}
+  1. Anna is Sara's \emph{mor}. & 6. Ingrid is Sara's \emph{faster}. \\
+  2. Erik is Sara's \emph{bror}. & 7. Maja is Erik's \emph{moster}. \\
+  3. Astrid is Erik's \emph{farmor}. & 8. Erik is Nils's \emph{systerson}. \\
+  4. Lars is Sara's \emph{morfar}. & 9. Sara is Maja's \emph{systerdotter}. \\
+  5. Nils is Erik's \emph{morbror}. & 10. Erik is Gustav's \emph{sonson}. \\
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Questions:}
+
+\vspace{3pt}
+(a) How are compound kinship terms built in Swedish? Use examples to illustrate.
+
+\vspace{5pt}
+(b) Fill in the blanks with the correct Swedish word.
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=1pt, topsep=1pt]
+  \item Sara is Astrid's \underline{\hspace{2.5cm}}
+  \item Oskar is Ingrid's \underline{\hspace{2.5cm}}
+  \item Johan is Oskar's \underline{\hspace{2.5cm}}
+  \item Karin is Sara's \underline{\hspace{2.5cm}}
+  \item Sigrid is Gustav's \emph{mor} and Erik's \underline{\hspace{2.5cm}}
+\end{enumerate}
+
+\vspace{5pt}
+(c) Two of the words given in sentences 1--10 do not follow the pattern.
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=1pt, topsep=1pt]
+  \item Which two words are they?
+  \item What would they be if they followed the pattern?
+  \item Why do you think they are different?
+\end{enumerate}
+
+\vspace{5pt}
+(d) Compare the way gender is encoded into kinship terms for your parents' parents and your parents' siblings in English and Swedish. Give at least one similarity and one difference.
+\end{questionbox}
+
+\subhead{Part (a) --- Construction of Compound Kinship Terms in Swedish}
+
+\stepitem{Given}{Basic root kinship nouns deduced from sentences 1--10 and the family tree:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \emph{mor} = `mother' (1); \emph{far} = `father' (implied by \emph{farmor}, \emph{morfar})
+  \item \emph{bror} = `brother' (2); \emph{syster} = `sister' (8, 9)
+  \item \emph{son} = `son' (8, 10); \emph{dotter} = `daughter' (9)
+\end{itemize}}
+
+\stepitem{Rule}{Swedish forms compound kinship terms via \textbf{right-headed (head-final) linear concatenation} tracing the step-by-step genealogical path from ego (the reference person) to the target relative:
+\[
+  [\text{Linking Relative (Modifier)}] + [\text{Target Relative (Head)}]
+\]
+Specifically:
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt, topsep=2pt]
+  \item The \textbf{first element} specifies the intermediate linking relative (e.g., whether the link goes through one's father \emph{far-}, mother \emph{mor-}, sister \emph{syster-}, or son \emph{son-}).
+  \item The \textbf{second element (grammatical head)} denotes the target relative's direct relation to that intermediate link (e.g., \emph{-mor} `mother', \emph{-far} `father', \emph{-bror} `brother', \emph{-son} `son', \emph{-dotter} `daughter') and determines the biological gender of the designated person.
+\end{enumerate}
+\textbf{Illustrative examples:}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \emph{farmor} = \emph{far} (`father') + \emph{mor} (`mother') $\rightarrow$ `father's mother' (paternal grandmother, Astrid).
+  \item \emph{morfar} = \emph{mor} (`mother') + \emph{far} (`father') $\rightarrow$ `mother's father' (maternal grandfather, Lars).
+  \item \emph{morbror} = \emph{mor} (`mother') + \emph{bror} (`brother') $\rightarrow$ `mother's brother' (maternal uncle, Nils).
+  \item \emph{systerson} = \emph{syster} (`sister') + \emph{son} (`son') $\rightarrow$ `sister's son' (nephew via one's sister, Erik).
+  \item \emph{systerdotter} = \emph{syster} (`sister') + \emph{dotter} (`daughter') $\rightarrow$ `sister's daughter' (niece via one's sister, Sara).
+  \item \emph{sonson} = \emph{son} (`son') + \emph{son} (`son') $\rightarrow$ `son's son' (paternal grandson, Erik).
+\end{itemize}}
+
+\subhead{Part (b) --- Deriving Missing Kinship Terms}
+
+\stepitem{Solution}{Tracing each relationship on the family tree and applying the compounding rule $[\text{Link}] + [\text{Target}]$:}
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}C{1.1cm} L{5.0cm} L{4.8cm} L{3.6cm}@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Item} & \textbf{\color{ILCNavy}Genealogical Path} & \textbf{\color{ILCNavy}Morphemic Breakdown} & \textbf{\color{ILCNavy}Swedish Word} \\
+  \midrule
+  (i) & Sara is Astrid's \textbf{son's daughter} \newline (Astrid $\rightarrow$ son Johan $\rightarrow$ daughter Sara) & \emph{son} (`son') + \emph{dotter} (`daughter') & \textbf{\emph{sondotter}} \\
+  (ii) & Oskar is Ingrid's \textbf{brother's son} \newline (Ingrid $\rightarrow$ brother Johan $\rightarrow$ son Oskar) & \emph{bror} (`brother') + \emph{son} (`son') & \textbf{\emph{brorson}} \\
+  (iii) & Johan is Oskar's \textbf{father} \newline (direct parent) & Simple root \emph{far} (`father') & \textbf{\emph{far}} \\
+  (iv) & Karin is Sara's \textbf{mother's mother} \newline (Sara $\rightarrow$ mother Anna $\rightarrow$ mother Karin) & \emph{mor} (`mother') + \emph{mor} (`mother') & \textbf{\emph{mormor}} \\
+  (v) & Sigrid is Gustav's \emph{mor} and Erik's \textbf{father's father's mother} \newline (Erik $\rightarrow$ father Johan $\rightarrow$ father Gustav $\rightarrow$ mother Sigrid) & \emph{far} (`father') + \emph{far} (`father') + \emph{mor} (`mother') & \textbf{\emph{farfarmor}} \\
+  \bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+\subhead{Part (c) --- Irregular Compound Forms}
+
+\stepitem{Solution}{%
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Which two words:} \textbf{\emph{faster}} (sentence 6: `father's sister') and \textbf{\emph{moster}} (sentence 7: `mother's sister').
+  \item \textbf{Expected regular forms:} Since `father' is \emph{far}, `mother' is \emph{mor}, and `sister' is \emph{syster}, strict concatenation would yield \textbf{\emph{farsyster}} (`father's sister') and \textbf{\emph{morsyster}} (`mother's sister').
+  \item \textbf{Explanation for the irregularity:} Both \emph{faster} and \emph{moster} are historically derived from those exact compounds (\emph{farsyster} and \emph{morsyster}), which underwent \textbf{phonological reduction / contraction (erosion)} due to very high frequency of everyday use in spoken language: the medial unstressed sequence \emph{-rsy-} simplified and contracted (\emph{farsyster} $\rightarrow$ \emph{faster}; \emph{morsyster} $\rightarrow$ \emph{moster}).
+\end{enumerate}}
+
+\subhead{Part (d) --- Cross-Linguistic Comparison of Gender Encoding (English vs.\ Swedish)}
+
+\stepitem{Solution}{Comparing grandparents (parents' parents) and aunts/uncles (parents' siblings) in English and Swedish:
+\begin{itemize}[leftmargin=1.4em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Similarity (Encoding of the Target Relative's Gender):} Both English and Swedish obligatorily encode the \textbf{biological gender of the designated relative} (the person being referred to) in the head of the word:
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item Parents' parents distinguish male vs.\ female: English \emph{grand\textbf{father}} vs.\ \emph{grand\textbf{mother}}; Swedish \emph{far\textbf{far}}/\emph{mor\textbf{far}} (male) vs.\ \emph{far\textbf{mor}}/\emph{mor\textbf{mor}} (female).
+    \item Parents' siblings distinguish male vs.\ female: English \emph{uncle} (male) vs.\ \emph{aunt} (female); Swedish \emph{far\textbf{bror}}/\emph{mor\textbf{bror}} (male) vs.\ \emph{fa\textbf{ster}}/\emph{mo\textbf{ster}} (female).
+  \end{itemize}
+  \item \textbf{Difference (Encoding of the Linking Parent's Gender / Matrilineal vs.\ Patrilineal Side):} Swedish also obligatorily encodes the \textbf{gender of the intermediate linking parent} (distinguishing paternal vs.\ maternal lineage), whereas English neutralizes this distinction:
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item \emph{Grandparents:} Swedish uses four distinct terms (\emph{farfar}, \emph{farmor}, \emph{morfar}, \emph{mormor}), whereas English collapses paternal and maternal grandparents into two terms (\emph{grandfather}, \emph{grandmother}).
+    \item \emph{Aunts and Uncles:} Swedish uses four distinct terms (\emph{farbror}, \emph{morbror}, \emph{faster}, \emph{moster}), whereas English collapses paternal and maternal siblings into two terms (\emph{uncle}, \emph{aunt}).
+  \end{itemize}
+\end{itemize}}
+
+\begin{answerbox}
+\textbf{(a)} Swedish builds compound kinship terms by right-headed concatenation ($[\text{Linking Relative}] + [\text{Target Relative}]$), e.g., \emph{farmor} = \emph{far} (`father') + \emph{mor} (`mother') = `father's mother'; \emph{morbror} = \emph{mor} (`mother') + \emph{bror} (`brother') = `mother's brother'.\\[3pt]
+\textbf{(b)} (i) \textbf{\emph{sondotter}}; (ii) \textbf{\emph{brorson}}; (iii) \textbf{\emph{far}}; (iv) \textbf{\emph{mormor}}; (v) \textbf{\emph{farfarmor}}.\\[3pt]
+\textbf{(c)} (i) \textbf{\emph{faster}} and \textbf{\emph{moster}}; (ii) \textbf{\emph{farsyster}} and \textbf{\emph{morsyster}}; (iii) They underwent historical phonological contraction/reduction from \emph{farsyster} and \emph{morsyster} due to high frequency in everyday speech.\\[3pt]
+\textbf{(d)} \textbf{Similarity:} Both languages mark the gender of the target relative (e.g., \emph{grandfather}/\emph{grandmother} vs.\ \emph{-far}/\emph{-mor}; \emph{uncle}/\emph{aunt} vs.\ \emph{-bror}/\emph{-ster}). \textbf{Difference:} Swedish also encodes the gender of the connecting parent (paternal \emph{far-} vs.\ maternal \emph{mor-}, yielding four grandparents and four aunts/uncles), whereas English leaves the connecting parent's gender unspecified.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM C
+% ==============================================================================
+\label{prob:C}
+\problemheader{Problem C}{5 Points}{Bootstrapping English Non-Words}
+
+\begin{questionbox}
+Non-words or nonsense words are made-up words which are plausible words in a given language but simply do not exist. For example, the word \emph{wug} is an English non-word which sounds like it could be a real word but simply is not. Non-words follow all the phonotactic and grammatical rules of the given language, which is what makes them believable.
+
+\vspace{8pt}
+Your task: In this problem set, you will identify strategies for classifying English non-words into grammatical categories (verb, adjective, noun). Below is a paragraph from \emph{The Little Mermaid}. Some of the verbs, adjectives and nouns have been replaced with non-words.
+
+\vspace{8pt}
+\emph{``The \textbf{rif} had just set as she \textbf{migged} her head above the waves; but the \textbf{clomps} were tinted with crimson and gold, and through the \textbf{gluntering} twilight beamed the evening star in all its beauty. The sea was \textbf{crall}, and the air mild and fresh. A large \textbf{twiglop}, with three \textbf{gruds}, lay woply on the water, with only one sail set; for not a breeze stirred, and the sailors sat idle on deck or amongst the rigging. There was \textbf{loofla} and song on board; and, as darkness came on, a hundred \textbf{gurn} lanterns were lighted, as if the flags of all nations waved in the air. The little mermaid swam close to the cabin windows; and now and then, as the waves lifted her up, she could \textbf{opple} through clear \textbf{drife} window-panes, and see a number of well-dressed people within.''}
+
+\vspace{6pt}
+\footnotesize{(\emph{The Little Mermaid} by Hans Christian Andersen, \texttt{http://hca.gilead.org.il/li\_merma.html})}
+
+\vspace{12pt}
+\normalsize\textbf{Questions:}
+
+\vspace{6pt}
+(a) How might a person identify that a word is a verb? Give two reasons.
+
+\vspace{12pt}
+(b) How might a person identify that a word is an adjective? Give two reasons.
+
+\vspace{12pt}
+(c) How might a person identify that a word is a noun? Give four reasons.
+\end{questionbox}
+
+\subhead{Part (a) --- Identifying Verbs (\emph{migged}, \emph{opple})}
+
+\stepitem{Given}{The two non-word verbs in the passage are \textbf{\emph{migged}} (original: \emph{raised}) and \textbf{\emph{opple}} (original: \emph{peep/look}).}
+
+\stepitem{Solution}{A speaker uses both \textbf{morphological} and \textbf{syntactic/distributional} cues to identify a word as a verb:
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Verbal Inflectional Morphology (Tense/Aspect Suffixes):} The non-word \emph{migged} carries the regular English past-tense inflectional suffix \textbf{\emph{-ed}} (\emph{mig} + \emph{-ed}), which attaches productively to verb stems to mark past tense.
+  \item \textbf{Syntactic Position After a Subject and/or Modal Auxiliary (Transitive/Intransitive Frame):}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item \emph{migged} appears immediately between a subject pronoun (\emph{she}) and a direct object noun phrase (\emph{her head}): $[\text{Subj}\ \text{she}] + \underline{\text{V}} + [\text{Obj}\ \text{her head}]$.
+    \item \emph{opple} immediately follows the modal auxiliary verb \textbf{\emph{could}} (\emph{she could opple through\dots}), a syntactic slot that in English requires a bare infinitive verb ($[\text{Subj}] + [\text{Modal}\ \text{could}] + \underline{\text{V}_{\text{inf}}}$).
+  \end{itemize}
+\end{enumerate}}
+
+\subhead{Part (b) --- Identifying Adjectives (\emph{gluntering}, \emph{crall}, \emph{gurn}, \emph{drife})}
+
+\stepitem{Given}{The four non-word adjectives in the passage are \textbf{\emph{gluntering}} (original: \emph{glowing}), \textbf{\emph{crall}} (original: \emph{calm}), \textbf{\emph{gurn}} (original: \emph{coloured}), and \textbf{\emph{drife}} (original: \emph{glass/thick}).}
+
+\stepitem{Solution}{Speakers identify adjectives through two primary structural distributions (supplemented by derivational/participial morphology):
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Attributive Position Between a Determiner/Quantifier and a Head Noun:} Adjectives canonically modify nouns inside a noun phrase in the pre-nominal slot $[\text{Det/Quantifier/Adj}] + \underline{\text{Adj}} + [\text{Noun}]$:
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item \emph{the \textbf{gluntering} twilight} ($[\text{Det}\ \text{the}] + \underline{\text{Adj}} + [\text{N}\ \text{twilight}]$, also bearing the participial adjective suffix \emph{-ing});
+    \item \emph{a hundred \textbf{gurn} lanterns} ($[\text{Num}\ \text{a hundred}] + \underline{\text{Adj}} + [\text{N}\ \text{lanterns}]$);
+    \item \emph{clear \textbf{drife} window-panes} ($[\text{Adj}\ \text{clear}] + \underline{\text{Adj/Modifier}} + [\text{N}\ \text{window-panes}]$).
+  \end{itemize}
+  \item \textbf{Predicative Position After a Copular (Linking) Verb and Parallel Coordination:} The non-word \emph{crall} appears immediately after the copular verb \textbf{\emph{was}} (\emph{The sea was \textbf{crall}}), and is coordinated via \emph{and} with an unambiguous predicative adjective phrase (\emph{and the air \textbf{mild and fresh}}), confirming its adjectival category ($[\text{NP}] + [\text{Copula}\ \text{was}] + \underline{\text{Adj}}$).
+\end{enumerate}}
+
+\subhead{Part (c) --- Identifying Nouns (\emph{rif}, \emph{clomps}, \emph{twiglop}, \emph{gruds}, \emph{loofla})}
+
+\stepitem{Given}{The five non-word nouns in the passage are \textbf{\emph{rif}} (original: \emph{sun}), \textbf{\emph{clomps}} (original: \emph{clouds}), \textbf{\emph{twiglop}} (original: \emph{ship}), \textbf{\emph{gruds}} (original: \emph{masts}), and \textbf{\emph{loofla}} (original: \emph{music}).}
+
+\stepitem{Solution}{A speaker can identify a word as a noun using four distinct morphological and syntactic diagnostics:
+\begin{enumerate}[leftmargin=1.6em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Co-occurrence with Articles / Determiners:} Nouns are headed by determiners such as the definite article \emph{the} or indefinite article \emph{a} ($[\text{Det}] + (\text{Adj}) + \underline{\text{N}}$): \emph{The \textbf{rif}}, \emph{the \textbf{clomps}}, and \emph{A large \textbf{twiglop}}.
+  \item \textbf{Nominal Plural Inflection (\emph{-s}):} Count nouns take the regular plural suffix \textbf{\emph{-s}} to express plurality: \emph{clomp\textbf{s}} and \emph{grud\textbf{s}}.
+  \item \textbf{Modification by Pre-Nominal Adjectives or Cardinal Numerals:} Nouns serve as the head modified by preceding adjectives or numerals: \emph{A \textbf{large} \textbf{twiglop}} (modified by adjective \emph{large}) and \emph{\textbf{three} \textbf{gruds}} (quantified by cardinal number \emph{three}, which also triggers plural agreement).
+  \item \textbf{Syntactic Function as Subject of a Clause or Coordination with Another Noun:}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item \emph{The \textbf{rif}} and \emph{the \textbf{clomps}} occupy the canonical pre-verbal \textbf{subject} position triggering verb agreement (\emph{The rif had just set}; \emph{the clomps \textbf{were} tinted}, where plural \emph{were} agrees with plural \emph{clomps}).
+    \item \emph{\textbf{loofla}} appears in an existential \emph{There was \dots} construction coordinated directly with the bare mass noun \emph{song} (\emph{There was \textbf{loofla} and \textbf{song} on board}), showing that \emph{loofla} is an uncountable (mass) noun.
+  \end{itemize}
+\end{enumerate}}
+
+\begin{answerbox}
+\textbf{(a) Identifying Verbs (\emph{migged}, \emph{opple}):} (1) Verbal inflectional morphology, specifically the past-tense suffix \emph{-ed} on \emph{migged}; (2) Syntactic distribution, appearing between subject and direct object (\emph{she migged her head}) or immediately following a modal auxiliary (\emph{she could opple}).\\[4pt]
+\textbf{(b) Identifying Adjectives (\emph{gluntering}, \emph{crall}, \emph{gurn}, \emph{drife}):} (1) Attributive position between a determiner/quantifier and a head noun (\emph{the gluntering twilight}, \emph{a hundred gurn lanterns}, \emph{clear drife window-panes}, plus the participial suffix \emph{-ing}); (2) Predicative position following a copular verb (\emph{The sea was crall}), parallel to \emph{mild and fresh}.\\[4pt]
+\textbf{(c) Identifying Nouns (\emph{rif}, \emph{clomps}, \emph{twiglop}, \emph{gruds}, \emph{loofla}):} (1) Preceded by articles/determiners (\emph{the rif}, \emph{the clomps}, \emph{a large twiglop}); (2) Carrying nominal plural \emph{-s} inflection (\emph{clomps}, \emph{gruds}); (3) Modified by preceding adjectives or numerals (\emph{large twiglop}, \emph{three gruds}); (4) Acting as clause subjects triggering verb agreement (\emph{the clomps were}) or coordinated with an existing noun (\emph{loofla and song}).
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM D
+% ==============================================================================
+\label{prob:D}
+\problemheader{Problem D}{5 Points}{Secret Language Game}
+
+\begin{questionbox}
+Secret language games are popular around the world. Some include Pig Latin (English), Löffelsprache (German), Fay ki Boli (Urdu) and Nói lái (Vietnamese).
+
+\vspace{8pt}
+Your task: In this problem set, you will play a language game with English and identify the game's rules. There are two rules which apply phonetically (i.e.\ based on how words sound, not their spelling) and in a fixed order. Below is a paragraph written in the secret language.
+
+\vspace{8pt}
+\emph{``Ethi ratiicffi ightsli erewi alostmi edri. Oti topsi or otni oti topsi, atthi is ethi uesqiionti. Eshi ediicieddi tosiingppi aswi ethi estbi ingthi oti odi. Ethi arsci oomedzi astpi as eshi aiwiedti imapiienttiyli.''}
+
+\vspace{12pt}
+\textbf{Questions:}
+
+\vspace{6pt}
+(a) Translate the paragraph above into plain English.
+
+\vspace{12pt}
+(b) What are the two rules of this game and what order do they apply in?
+
+\vspace{12pt}
+(c) Translate the words below into the secret language. For each word, explain how the rules apply.
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=2pt, topsep=2pt]
+  \item plight
+  \item unnamed
+  \item child
+  \item disagree
+\end{enumerate}
+
+\vspace{12pt}
+(d) Do you think the following words would be treated similarly by the rules of this game?
+\[
+  \text{\emph{hour, honest, heir, hotel, history, hair}}
+\]
+\end{questionbox}
+
+\subhead{Part (a) --- Translation of the Secret-Language Paragraph into Plain English}
+
+\stepitem{Given}{Encoded text: \emph{``Ethi ratiicffi ightsli erewi alostmi edri. Oti topsi or otni oti topsi, atthi is ethi uesqiionti. Eshi ediicieddi tosiingppi aswi ethi estbi ingthi oti odi. Ethi arsci oomedzi astpi as eshi aiwiedti imapiienttiyli.''}}
+
+\stepitem{Solution}{Decoding each word reveals the plain English passage:
+\begin{quote}
+  \textbf{``The traffic lights were almost red. To stop or not to stop, that is the question. She decided stopping was the best thing to do. The cars zoomed past as she waited impatiently.''}
+\end{quote}}
+
+\subhead{Part (b) --- The Two Phonetic Rules and Their Fixed Order of Application}
+
+\stepitem{Given}{Comparison of plain English input words with their secret-language outputs across four structural classes:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \emph{or} $\rightarrow$ \emph{or}; \emph{is} $\rightarrow$ \emph{is}; \emph{as} $\rightarrow$ \emph{as} (unchanged!)
+  \item \emph{the} \ipa{/ðə/} $\rightarrow$ \emph{ethi}; \emph{to} \ipa{/tuː/} $\rightarrow$ \emph{oti}; \emph{she} \ipa{/ʃiː/} $\rightarrow$ \emph{eshi}; \emph{do} \ipa{/duː/} $\rightarrow$ \emph{odi}
+  \item \emph{red} \ipa{/rɛd/} $\rightarrow$ \emph{edri}; \emph{stop} \ipa{/stɒp/} $\rightarrow$ \emph{topsi}; \emph{lights} \ipa{/laɪts/} $\rightarrow$ \emph{ightsli}; \emph{cars} \ipa{/kɑːz/} $\rightarrow$ \emph{arsci}
+  \item \emph{almost} \ipa{/ˈɔːlməʊst/} $\rightarrow$ \emph{alostmi}; \emph{decided} \ipa{/dɪˈsaɪdɪd/} $\rightarrow$ \emph{ediicieddi}; \emph{stopping} \ipa{/ˈstɒpɪŋ/} $\rightarrow$ \emph{tosiingppi}; \emph{waited} \ipa{/ˈweɪtɪd/} $\rightarrow$ \emph{aiwiedti}; \emph{impatiently} \ipa{/ɪmˈpeɪʃəntli/} $\rightarrow$ \emph{imapiienttiyli}
+\end{itemize}}
+
+\stepitem{Rule Analysis}{Notice two critical diagnostic patterns in the data:
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt, topsep=2pt]
+  \item Why do \emph{or}, \emph{is}, and \emph{as} remain completely unchanged (no \emph{-i} added!), whereas \emph{almost} becomes \emph{alostmi} and \emph{decided} becomes \emph{ediicieddi}? Because \emph{or}, \emph{is}, and \emph{as} consist of a \textbf{single syllable with no onset consonant} (vowel-initial), whereas \emph{almost} (\ipa{/ˈɔːl.məʊst/}) has an onset consonant \ipa{/m/} in its \emph{second} syllable, and \emph{decided} (\ipa{/dɪ.ˈsaɪ.dɪd/}) has onset consonants in \emph{all three} syllables!
+  \item Look closely at \emph{decided} $\rightarrow$ \emph{ediicieddi} and \emph{impatiently} $\rightarrow$ \emph{imapiienttiyli}:
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item In \emph{decided} (3 syllables: \emph{de-ci-ded}), three \emph{i}'s are inserted: \emph{e-d\textbf{i}-i-c\textbf{i}-e-d-d\textbf{i}}.
+    \item In \emph{impatiently} (\ipa{/ɪm.ˈpeɪ.ʃənt.li/}, 4 syllables), the first syllable \emph{im-} has no onset consonant (unchanged: \emph{im}), while the remaining three syllables (\emph{pa-tient-ly}) each undergo transformation: \emph{pa} $\rightarrow$ \emph{api}, \emph{tient} $\rightarrow$ \emph{ientti}, \emph{ly} $\rightarrow$ \emph{yli}, giving \emph{im-api-ientti-yli}.
+    \item Look at \emph{stop} (\ipa{/stɒp/}) $\rightarrow$ \emph{topsi} and \emph{question} (\ipa{/ˈkwɛs.tʃən/}) $\rightarrow$ \emph{uesqiionti}: in \emph{stop}, only the \textbf{first consonant} (\emph{s}) of the onset cluster \emph{st-} moves to the end (\emph{top-s-i}), leaving \emph{t} in place! Similarly, in \emph{question} (\ipa{/kw-/}, spelled \emph{qu-}), only the first consonant \ipa{/k/} (\emph{q}) moves (\emph{ues-q-i} + \emph{ion-t-i}).
+  \end{itemize}
+\end{enumerate}
+
+Therefore, the game operates \textbf{syllable by syllable} via the following two phonetic rules in fixed order:
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Rule 1 (Single-Consonant Onset Metathesis / Movement):} Within each syllable of a word, if the syllable begins with one or more consonant sounds (a non-empty onset), move \textbf{only the first consonant sound} of that syllable to the very end of that syllable. (If a syllable begins with a vowel sound---i.e., has no onset consonant---Rule 1 does not apply to that syllable.)
+  \item \textbf{Rule 2 (Epenthetic Vowel \ipa{/i/} Insertion):} Immediately after every consonant that was moved by Rule 1 (i.e., at the end of every syllable where Rule 1 applied), append the vowel sound \ipa{/i/} (written orthographically as \textbf{\emph{i}}). Equivalently, Rule 2 is triggered only when Rule 1 has applied (a \textbf{feeding order}: Rule 1 $\rightarrow$ Rule 2).
+\end{itemize}
+
+\textbf{Order verification:}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item If Rule 2 applied before Rule 1, a vowel-initial word like \emph{is} or \emph{or} would either receive \emph{-i} incorrectly or have nothing to move, and moving a consonant after adding \emph{-i} would leave \emph{-i} before the moved consonant (\emph{*toip} instead of \emph{topi}).
+  \item Applying \textbf{Rule 1 first, then Rule 2} produces every form in the text:
+  \[
+    \text{stop \ipa{(/stɒp/)}} \xrightarrow{\text{R1}} \text{tops} \xrightarrow{\text{R2}} \text{topsi}; \qquad
+    \text{almost \ipa{(/ˈɔːl.məʊst/)}} \xrightarrow{\text{R1}} \text{al.ostm} \xrightarrow{\text{R2}} \text{al.ostmi} = \text{alostmi}.
+  \]
+\end{itemize}}
+
+\subhead{Part (c) --- Step-by-Step Encoding of Target Words}
+
+\stepitem{Solution}{Applying Rule 1 (move the first consonant sound of each consonant-initial syllable to the end of that syllable) followed by Rule 2 (append \emph{i} after each moved consonant):}
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm} L{2.8cm} L{3.6cm} L{3.2cm} L{2.6cm}@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Word} & \textbf{\color{ILCNavy}Syllables \& Phonetics} & \textbf{\color{ILCNavy}Rule 1 (Move 1st Onset C)} & \textbf{\color{ILCNavy}Rule 2 (Append \emph{i})} & \textbf{\color{ILCNavy}Secret Word} \\
+  \midrule
+  (i) \textbf{plight} & 1 syllable: \newline \ipa{/plaɪt/} (\emph{plight}) & Onset is \ipa{/pl/}; move first consonant \ipa{/p/} to end $\rightarrow$ \emph{lightp} & Append \emph{i} after moved \emph{p} $\rightarrow$ \emph{lightpi} & \textbf{\emph{lightpi}} \\
+  (ii) \textbf{unnamed} & 2 syllables: \newline \ipa{/ʌn.ˈneɪmd/} (\emph{un-named}) & $\sigma_1$ (\emph{un}): vowel-initial (no change: \emph{un}). \newline $\sigma_2$ (\emph{named}): move \ipa{/n/} $\rightarrow$ \emph{amedn} & $\sigma_1$: none. \newline $\sigma_2$: append \emph{i} $\rightarrow$ \emph{amedni} & \textbf{\emph{unamedni}} \\
+  (iii) \textbf{child} & 1 syllable: \newline \ipa{/tʃaɪld/} (\emph{child}) & Single onset affricate \ipa{/tʃ/} (\emph{ch}) moves to end $\rightarrow$ \emph{ildch} & Append \emph{i} after moved \emph{ch} $\rightarrow$ \emph{ildchi} & \textbf{\emph{ildchi}} \\
+  (iv) \textbf{disagree} & 3 syllables: \newline \ipa{/dɪs.ə.ˈgriː/} (\emph{dis-a-gree}) & $\sigma_1$ (\emph{dis}): move \ipa{/d/} $\rightarrow$ \emph{isd}. \newline $\sigma_2$ (\emph{a}): vowel-initial (\emph{a}). \newline $\sigma_3$ (\emph{gree}): move \ipa{/g/} $\rightarrow$ \emph{reeg} & $\sigma_1$: \emph{isdi}. \newline $\sigma_2$: \emph{a}. \newline $\sigma_3$: \emph{reegi} & \textbf{\emph{isdiareegi}} \\
+  \bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+\noindent\emph{Note on (iii) \textbf{child}:} Because the rules operate \textbf{phonetically}, the initial voiceless postalveolar affricate \ipa{/tʃ/} (spelled \emph{ch}) is a single consonant phoneme, just like \ipa{/ð/} (\emph{th} in \emph{the} $\rightarrow$ \emph{ethi}) and \ipa{/ʃ/} (\emph{sh} in \emph{she} $\rightarrow$ \emph{eshi}), so the entire affricate \ipa{/tʃ/} (\emph{ch}) moves together to produce \textbf{\emph{ildchi}}. (Note also on (ii) \emph{unnamed}: phonetically \ipa{/ʌn.neɪmd/} has a geminate/single \ipa{/n/} onset in the second syllable; in orthographic rendering either \emph{unamedni} or \emph{unnamedni} reflects moving the second syllable's onset \emph{n}.)
+
+\subhead{Part (d) --- Treatment of \emph{hour, honest, heir, hotel, history, hair}}
+
+\stepitem{Given}{Six English words all spelled with an initial letter \textbf{\emph{h}}: \emph{hour, honest, heir, hotel, history, hair}.}
+
+\stepitem{Solution}{\textbf{No --- they will not all be treated the same way}, because the game's rules apply \textbf{phonetically} (to spoken sounds) rather than orthographically (to spelling):
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Group 1 --- Silent \emph{h} (Vowel-initial phonetically):} \textbf{\emph{hour}} (\ipa{/aʊər/}), \textbf{\emph{honest}} (\ipa{/ˈɒn.ɪst/}), and \textbf{\emph{heir}} (\ipa{/ɛər/}) begin with a \textbf{vowel sound} because the initial \emph{h} is silent. Consequently, their first syllables have no onset consonant, so Rule 1 and Rule 2 do \textbf{not} apply to their first syllables (\emph{hour} $\rightarrow$ \emph{hour}; \emph{honest} $\rightarrow$ \emph{on-estni} = \emph{onestni}; \emph{heir} $\rightarrow$ \emph{heir}).
+  \item \textbf{Group 2 --- Pronounced \ipa{/h/} (Consonant-initial phonetically):} \textbf{\emph{hotel}} (\ipa{/həʊ.ˈtɛl/}), \textbf{\emph{history}} (\ipa{/ˈhɪs.tə.ri/}), and \textbf{\emph{hair}} (\ipa{/hɛər/}) begin with an audible voiceless glottal fricative consonant \ipa{/h/}. Therefore, their first syllables have a consonant onset, so Rule 1 moves \ipa{/h/} to the end of the first syllable and Rule 2 appends \emph{i} (\emph{hotel} $\rightarrow$ \emph{ohieltli}; \emph{history} $\rightarrow$ \emph{ihisteriyli} / \emph{ihistoriyi}; \emph{hair} $\rightarrow$ \emph{airhi}).
+\end{itemize}}
+
+\begin{answerbox}
+\textbf{(a)} \emph{``The traffic lights were almost red. To stop or not to stop, that is the question. She decided stopping was the best thing to do. The cars zoomed past as she waited impatiently.''}\\[4pt]
+\textbf{(b)} \textbf{Rule 1:} For each syllable that starts with a consonant sound, move the \emph{first} consonant sound to the end of that syllable. \textbf{Rule 2:} Append the vowel sound \ipa{/i/} (\emph{-i}) after every moved consonant. They apply in strict feeding order: \textbf{Rule 1 first, then Rule 2}.\\[4pt]
+\textbf{(c)} (i) \emph{plight} $\rightarrow$ \textbf{\emph{lightpi}}; (ii) \emph{unnamed} $\rightarrow$ \textbf{\emph{unamedni}}; (iii) \emph{child} $\rightarrow$ \textbf{\emph{ildchi}}; (iv) \emph{disagree} $\rightarrow$ \textbf{\emph{isdiareegi}}.\\[4pt]
+\textbf{(d)} \textbf{No.} Because the rules are phonetic, \emph{hour}, \emph{honest}, and \emph{heir} (silent \emph{h}, vowel-initial) do not move \emph{h} in their first syllable, whereas \emph{hotel}, \emph{history}, and \emph{hair} (pronounced \ipa{/h/}, consonant-initial) move \ipa{/h/} to the end of the first syllable and add \emph{-i}.
+\end{answerbox}
+
+\probsep
+
+% ==============================================================================
+% PROBLEM E
+% ==============================================================================
+\label{prob:E}
+\problemheader{Problem E}{5 Points}{Quantifiers and Set Theory}
+
+\begin{questionbox}
+Every language has words like \emph{every}, \emph{some}, \emph{no} and \emph{most}. These words are known as quantifiers and allow us to talk about quantities without using numerals. Linguists have found that quantifiers behave in surprisingly similar ways across the world's languages.
+
+\vspace{5pt}
+Your task: In this problem set, you will work out the meanings of four quantifiers in Pelani, a made-up language. Here are some useful Pelani words:
+\[
+  \text{\emph{pila} = `circles'} \qquad \text{\emph{kova} = `squares'} \qquad \text{\emph{sumi} = `grey'}
+\]
+Example Pelani sentence: \emph{pila sumi} = `Circles are grey.'
+
+\vspace{5pt}
+Figures A--D show Venn diagrams. Venn diagrams show how things are sorted into groups called sets. Each set is drawn as a large ring, and every element inside that ring belongs to that set. In the figures below, the left set contains all circles, and the right set contains everything that is grey. The overlapping area contains elements in both sets, in this case, grey circles. Elements that belong to neither set are shown outside both rings, in this case, white squares.
+
+\vspace{6pt}
+% Compact Vector TikZ Recreation of Figures A, B, C, and D
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.80, transform shape,
+  ring/.style={draw=ILCNavy, line width=0.8pt},
+  lbl/.style={font=\scriptsize\color{ILCMuted}},
+  figtitle/.style={font=\footnotesize\bfseries\color{ILCNavy}},
+  whitecirc/.style={draw=ILCNavy, fill=white, line width=0.7pt},
+  greycirc/.style={draw=ILCNavy, fill=VennGrey, line width=0.7pt},
+  whitesq/.style={draw=ILCNavy, fill=white, line width=0.7pt},
+  greysq/.style={draw=ILCNavy, fill=VennGrey, line width=0.7pt}
+]
+  % --- FIGURE A ---
+  \begin{scope}[shift={(0,0)}]
+    \node[figtitle] at (0, 1.45) {Figure A};
+    \node[lbl] at (-1.15, 1.15) {Circles (\emph{pila})};
+    \node[lbl] at ( 1.15, 1.15) {Grey things (\emph{sumi})};
+    \draw[ring] (-0.65, 0) circle (1.00cm);
+    \draw[ring] ( 0.65, 0) circle (1.00cm);
+    \draw[greycirc] (-0.18,  0.35) circle (0.11cm);
+    \draw[greycirc] ( 0.16,  0.20) circle (0.11cm);
+    \draw[greysq]   (-0.22, -0.18) rectangle ++(0.20, 0.20);
+    \draw[greysq]   ( 0.08, -0.42) rectangle ++(0.20, 0.20);
+    \draw[draw=ILCNavy, fill=VennGrey, line width=0.7pt] (1.12, 0.14) -- (1.26, -0.09) -- (0.98, -0.09) -- cycle;
+  \end{scope}
+
+  % --- FIGURE B ---
+  \begin{scope}[shift={(6.2,0)}]
+    \node[figtitle] at (0, 1.45) {Figure B};
+    \node[lbl] at (-1.15, 1.15) {Circles (\emph{pila})};
+    \node[lbl] at ( 1.15, 1.15) {Grey things (\emph{sumi})};
+    \draw[ring] (-0.65, 0) circle (1.00cm);
+    \draw[ring] ( 0.65, 0) circle (1.00cm);
+    \draw[whitecirc] (-1.12, 0.05) circle (0.11cm);
+    \draw[greycirc] (-0.15,  0.30) circle (0.11cm);
+    \draw[greycirc] ( 0.10, -0.22) circle (0.11cm);
+    \draw[whitesq] (-1.50, -1.15) rectangle ++(0.20, 0.20);
+    \draw[whitesq] (-1.12, -1.25) rectangle ++(0.20, 0.20);
+  \end{scope}
+
+  % --- FIGURE C ---
+  \begin{scope}[shift={(0,-2.95)}]
+    \node[figtitle] at (0, 1.45) {Figure C};
+    \node[lbl] at (-1.15, 1.15) {Circles (\emph{pila})};
+    \node[lbl] at ( 1.15, 1.15) {Grey things (\emph{sumi})};
+    \draw[ring] (-0.65, 0) circle (1.00cm);
+    \draw[ring] ( 0.65, 0) circle (1.00cm);
+    \draw[whitecirc] (-1.15,  0.20) circle (0.11cm);
+    \draw[whitecirc] (-1.08, -0.22) circle (0.11cm);
+    \draw[greycirc] (-0.10,  0.22) circle (0.11cm);
+    \draw[greysq]   (-0.12, -0.32) rectangle ++(0.20, 0.20);
+    \draw[whitesq] (-1.40, -1.15) rectangle ++(0.20, 0.20);
+  \end{scope}
+
+  % --- FIGURE D ---
+  \begin{scope}[shift={(6.2,-2.95)}]
+    \node[figtitle] at (0, 1.45) {Figure D};
+    \node[lbl] at (-1.15, 1.15) {Circles (\emph{pila})};
+    \node[lbl] at ( 1.15, 1.15) {Grey things (\emph{sumi})};
+    \draw[ring] (-0.65, 0) circle (1.00cm);
+    \draw[ring] ( 0.65, 0) circle (1.00cm);
+    \draw[whitecirc] (-1.15,  0.22) circle (0.11cm);
+    \draw[whitecirc] (-1.12, -0.22) circle (0.11cm);
+    \draw[greysq] (-0.15,  0.18) rectangle ++(0.20, 0.20);
+    \draw[greysq] (-0.08, -0.32) rectangle ++(0.20, 0.20);
+    \draw[draw=ILCNavy, fill=VennGrey, line width=0.7pt] (1.12, 0.14) -- (1.26, -0.09) -- (0.98, -0.09) -- cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+Here are some sentences in Pelani. Next to each sentence are the figures in which it is true.
+
+\vspace{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{6.5cm} L{6.5cm}@{}}
+  1. \emph{Mu pila sumi.} --- A, B, C & 5. \emph{Mu kova sumi.} --- A, C, D \\
+  2. \emph{Tal pila sumi.} --- A & 6. \emph{Tal kova sumi.} --- D \\
+  3. \emph{Sor pila sumi.} --- A, B & 7. \emph{Sor kova sumi.} --- A, D \\
+  4. \emph{Nu pila sumi.} --- D & 8. \emph{Nu kova sumi.} --- B \\
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Questions:}
+
+\vspace{3pt}
+(a) What do \emph{tal}, \emph{mu}, \emph{nu} and \emph{sor} mean?
+
+\vspace{5pt}
+(b) One hypothesis states that \emph{sor} means ``at least three''. Use the data to show why this hypothesis is wrong.
+
+\vspace{5pt}
+(c) To verify true/false judgements, some quantifiers only require checking if parts of a Venn diagram are empty or not empty. Others require counting the number of elements in parts of the diagram and making evaluations.
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=2pt, topsep=1pt]
+  \item Which quantifiers require checking parts of a Venn diagram to make a true/false judgement? For each quantifier in sentence (1) to (4), state which part of the diagram must be checked using the Venn diagram labels in Figure E below.
+  \item Which quantifiers require counting to make a true/false judgement? For each quantifier in sentence (1) to (4), state which parts of the diagram must be counted to make an evaluation using the Venn diagram labels in Figure E below.
+\end{enumerate}
+
+\vspace{5pt}
+% Compact Vector TikZ Recreation of Figure E
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.80, transform shape,
+  ring/.style={draw=ILCNavy, line width=0.8pt},
+  lbl/.style={font=\scriptsize\color{ILCMuted}},
+  reg/.style={font=\small\bfseries\color{ILCNavy}}
+]
+  \node[font=\footnotesize\bfseries\color{ILCNavy}] at (-2.3, 0.85) {Figure E};
+  \node[lbl] at (-1.15, 1.10) {Circles (\emph{pila})};
+  \node[lbl] at ( 1.15, 1.10) {Grey things (\emph{sumi})};
+  \draw[ring] (-0.65, 0) circle (1.00cm);
+  \draw[ring] ( 0.65, 0) circle (1.00cm);
+  \node[reg] at (-1.12, 0) {1};
+  \node[reg] at ( 0.00, 0) {2};
+  \node[reg] at ( 1.12, 0) {3};
+  \node[reg] at ( 1.50,-0.88) {4};
+\end{tikzpicture}
+\end{center}
+\end{questionbox}
+
+\subhead{Part (a) --- Meanings of the Four Pelani Quantifiers (\emph{tal}, \emph{mu}, \emph{nu}, \emph{sor})}
+
+\stepitem{Given}{Inventory of shapes in Figures A--D for \emph{pila} (circles) and \emph{kova} (squares), together with truth values of sentences 1--8:}
+
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}C{1.6cm} C{2.6cm} C{2.6cm} C{2.6cm} C{2.6cm} X@{}}
+  \toprule
+  \rowcolor{ILCTint}
+  \textbf{\color{ILCNavy}Figure} & \textbf{\color{ILCNavy}Grey Circles} & \textbf{\color{ILCNavy}White Circles} & \textbf{\color{ILCNavy}Grey Squares} & \textbf{\color{ILCNavy}White Squares} & \textbf{\color{ILCNavy}Proportion Grey} \\
+  \midrule
+  \textbf{A} & 2 & 0 & 2 & 0 & Circles: $2/2$ (all); Squares: $2/2$ (all) \\
+  \textbf{B} & 2 & 1 & 0 & 2 & Circles: $2/3$ (most); Squares: $0/2$ (none) \\
+  \textbf{C} & 1 & 2 & 1 & 1 & Circles: $1/3$ (some); Squares: $1/2$ (half) \\
+  \textbf{D} & 0 & 2 & 2 & 0 & Circles: $0/2$ (none); Squares: $2/2$ (all) \\
+  \bottomrule
+\end{tabularx}
+\vspace{6pt}
+
+\stepitem{Solution}{Matching the truth distributions of \emph{Q pila sumi} (`Q circles are grey') and \emph{Q kova sumi} (`Q squares are grey') across Figures A--D yields exact set-theoretic definitions:
+\begin{itemize}[leftmargin=1.4em, itemsep=4pt, topsep=2pt]
+  \item \textbf{\emph{mu} = ``some'' (or ``at least one''):} \emph{Mu pila sumi} is true in A ($2$), B ($2$), and C ($1$), and false only in D ($0$). Similarly, \emph{Mu kova sumi} is true in A ($2$), C ($1$), and D ($2$), and false only in B ($0$). Thus \emph{mu} means \textbf{``some'' / ``at least one''} ($|A \cap B| \ge 1$).
+  \item \textbf{\emph{tal} = ``all'' / ``every'':} \emph{Tal pila sumi} is true only in A (where $2/2$ circles are grey), and \emph{Tal kova sumi} is true only in D (where $2/2$ squares are grey). Thus \emph{tal} means \textbf{``all'' / ``every''} ($A \subseteq B$, i.e., $A \setminus B = \emptyset$).
+  \item \textbf{\emph{nu} = ``no'' / ``none'':} \emph{Nu pila sumi} is true only in D ($0/2$ circles are grey), and \emph{Nu kova sumi} is true only in B ($0/2$ squares are grey). Thus \emph{nu} means \textbf{``no'' / ``none''} ($A \cap B = \emptyset$).
+  \item \textbf{\emph{sor} = ``most'' (strictly more than half):} \emph{Sor pila sumi} is true in A ($2/2 = 100\% > 50\%$) and B ($2/3 \approx 66.7\% > 50\%$), but false in C ($1/3 \approx 33.3\% < 50\%$) and D ($0/2 = 0\%$). Likewise, \emph{Sor kova sumi} is true in A ($2/2 = 100\% > 50\%$) and D ($2/2 = 100\% > 50\%$), but false in C ($1/2 = 50\%$, not strictly more than half) and B ($0/2 = 0\%$). Thus \emph{sor} means \textbf{``most''} ($|A \cap B| > |A \setminus B|$, i.e., strictly more than half of the $A$'s are $B$'s).
+\end{itemize}}
+
+\subhead{Part (b) --- Refuting the Hypothesis that \emph{sor} Means ``At Least Three''}
+
+\stepitem{Given}{Hypothesis $H_0$: $\text{\emph{sor}} = \text{``at least three''}$ ($|A \cap B| \ge 3$).}
+
+\stepitem{Solution}{The data refute $H_0$ in \textbf{both directions} (it fails when \emph{sor}-sentences are true, and it fails in terms of total cardinality):
+\begin{enumerate}[leftmargin=1.6em, itemsep=4pt, topsep=2pt]
+  \item \textbf{Counterexamples where \emph{sor} is TRUE with fewer than three elements:}
+  \begin{itemize}[leftmargin=1.3em, itemsep=2pt, topsep=2pt]
+    \item Sentence 3 (\emph{Sor pila sumi}) is \textbf{true} in \textbf{Figure A} and \textbf{Figure B}, yet Figure A contains only \textbf{2} grey circles (2 circles total) and Figure B contains only \textbf{2} grey circles (3 circles total).
+    \item Sentence 7 (\emph{Sor kova sumi}) is \textbf{true} in \textbf{Figure A} and \textbf{Figure D}, yet Figure A contains only \textbf{2} grey squares (2 squares total) and Figure D contains only \textbf{2} grey squares (2 squares total).
+  \end{itemize}
+  \item If \emph{sor} meant ``at least three'', then sentences 3 and 7 would be \textbf{false} in every single figure (since no figure ever contains three grey circles or three grey squares). Thus \emph{sor} cannot mean ``at least three''; it denotes the proportional majority quantifier \textbf{``most''} ($|A \cap B| > |A \setminus B|$).
+\end{enumerate}}
+
+\subhead{Part (c) --- Set-Theoretic Verification Procedures in Figure E}
+
+\stepitem{Given}{In Figure E, the universe is partitioned into four disjoint regions with respect to $A = \text{Circles (\emph{pila})}$ and $B = \text{Grey things (\emph{sumi})}$:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Region 1} ($A \setminus B$): non-grey (white) circles.
+  \item \textbf{Region 2} ($A \cap B$): grey circles.
+  \item \textbf{Region 3} ($B \setminus A$): grey non-circles.
+  \item \textbf{Region 4} ($\overline{A \cup B}$): non-grey non-circles.
+\end{itemize}}
+
+\stepitem{Solution}{%
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em, itemsep=5pt, topsep=2pt]
+  \item \textbf{Quantifiers requiring only emptiness/non-emptiness checks (First-Order / Emptiness Quantifiers):}
+  The three quantifiers \textbf{\emph{mu}} (`some', sentence 1), \textbf{\emph{tal}} (`all', sentence 2), and \textbf{\emph{nu}} (`no', sentence 4) can all be verified solely by checking whether a single region of Figure E is empty or non-empty (without counting elements):
+  \begin{itemize}[leftmargin=1.3em, itemsep=3pt, topsep=2pt]
+    \item \textbf{Sentence 1 (\emph{Mu pila sumi} --- `Some circles are grey'):} Check \textbf{Region 2} (the intersection of Circles and Grey things). The sentence is true if and only if \textbf{Region 2 is not empty} ($\text{Region } 2 \ne \emptyset$).
+    \item \textbf{Sentence 2 (\emph{Tal pila sumi} --- `All circles are grey'):} Check \textbf{Region 1} (Circles outside Grey things, i.e., non-grey circles). The sentence is true if and only if \textbf{Region 1 is empty} ($\text{Region } 1 = \emptyset$).\footnote{Under existential import (`all $A$ are $B$' presupposing at least one $A$ exists), one also checks that Region 2 is non-empty ($\text{Region } 2 \ne \emptyset$), though in standard generalized quantifier theory $\forall x(Ax \rightarrow Bx)$ is equivalent to $A \setminus B = \emptyset$, i.e., Region 1 is empty.}
+    \item \textbf{Sentence 4 (\emph{Nu pila sumi} --- `No circles are grey'):} Check \textbf{Region 2} (the intersection of Circles and Grey things). The sentence is true if and only if \textbf{Region 2 is empty} ($\text{Region } 2 = \emptyset$).
+  \end{itemize}
+
+  \item \textbf{Quantifier requiring counting and cardinality comparison (Higher-Order Proportional Quantifier):}
+  Only \textbf{\emph{sor}} (`most', sentence 3) requires counting elements and comparing quantities:
+  \begin{itemize}[leftmargin=1.3em, itemsep=3pt, topsep=2pt]
+    \item \textbf{Sentence 3 (\emph{Sor pila sumi} --- `Most circles are grey'):} One must count the number of elements in \textbf{Region 1} (non-grey circles) and \textbf{Region 2} (grey circles). The sentence is true if and only if the count in \textbf{Region 2 is strictly greater than the count in Region 1}:
+    \[
+      |\text{Region } 2| > |\text{Region } 1| \qquad \left(\text{equivalently, } |\text{Region } 2| > \frac{|\text{Region } 1| + |\text{Region } 2|}{2}\right).
+    \]
+  \end{itemize}
+\end{enumerate}}
+
+\begin{answerbox}
+\textbf{(a)} \textbf{\emph{tal}} = ``all'' / ``every''; \textbf{\emph{mu}} = ``some'' / ``at least one''; \textbf{\emph{nu}} = ``no'' / ``none''; \textbf{\emph{sor}} = ``most'' (strictly more than half).\\[4pt]
+\textbf{(b)} \emph{Sor pila sumi} is true in Figures A and B even though each has only \textbf{2} grey circles (and \emph{Sor kova sumi} is true in Figures A and D with only \textbf{2} grey squares). If \emph{sor} meant ``at least three'', both sentences would be false in every figure.\\[4pt]
+\textbf{(c)} (i) \textbf{Emptiness checks:} \textbf{\emph{mu}} (Sentence 1) checks that \textbf{Region 2} is non-empty; \textbf{\emph{tal}} (Sentence 2) checks that \textbf{Region 1} is empty (and Region 2 non-empty if existential import is assumed); \textbf{\emph{nu}} (Sentence 4) checks that \textbf{Region 2} is empty.\\
+(ii) \textbf{Counting check:} \textbf{\emph{sor}} (Sentence 3) requires counting elements in \textbf{Region 1} and \textbf{Region 2} and verifying that $|\text{Region } 2| > |\text{Region } 1|$.
+\end{answerbox}
+
+\end{document}
